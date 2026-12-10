@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film | Devsashank Mugundhan</title>
+<meta name="claude:search" content="An editorial film page on white paper. A full-bleed still carries a huge film title, then a sideways filmstrip of tall frames from a short-form series, then a contact list. Styled like an independent film studio's site.">
+<meta name="description" content="Films by Devsashank Mugundhan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* REGISTER B, film
+   IDEA   an independent film distributor's site: the picture owns the screen, the title is set huge, metadata is tiny
+   PICTURE full-bleed still of the lead film; then a filmstrip of tall frames
+   COLOUR white paper, black ink; no accent except focus
+   TYPE   same Geist scale as home, but titles in sentence case and much larger
+   LAYOUT full-bleed lead; series title + filmstrip; contact on white */
+.reg-b .d{text-transform:none;letter-spacing:-.055em}
+.lead{position:relative;display:block;height:100svh;min-height:560px;overflow:hidden;background:#111;color:#fff}
+.lead img{width:100%;height:100%;object-fit:cover}
+.lead iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78svh);height:max(56.25vw,100svh);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1s var(--ease)}
+.lead iframe.on{opacity:1}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
+.lead .cap{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:clamp(20px,3vw,40px)}
+.lead h1{font-size:clamp(56px,11.5vw,190px)}
+.lead .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.lead .meta{color:#e6e6e6}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;background:#fff;color:#000;font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m);transition:opacity var(--t) var(--ease)}
+.play:hover{opacity:.8}
+
+.series .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.series h2{font-size:clamp(72px,15vw,240px)}
+.strip{scroll-padding-inline:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));padding-left:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))!important;display:flex;gap:clamp(8px,1.2vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 12px;scrollbar-width:thin}
+.fr{flex:0 0 clamp(220px,26vw,380px);scroll-snap-align:start}
+.fr .im{aspect-ratio:9/16;overflow:hidden;background:#eee}
+.fr img{width:100%;height:100%;object-fit:cover;transition:transform var(--t) var(--ease)}
+.fr:hover img{transform:scale(1.03)}
+.fr span{display:block;margin-top:12px;font-size:15px;font-weight:500}
+.ctl{display:flex;gap:8px}
+.ctl button{min-width:44px;min-height:44px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+.ctl button:hover{background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body class="reg-b">
+<nav class="nav meta" aria-label="Main">
+  <a class="me" href="index.html">Devsashank Mugundhan</a>
+  <a href="index.html#work">Work</a>
+  <a href="film.html" aria-current="page">Film</a>
+  <a class="opt" href="index.html#youtube">YouTube</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="lead">
+  <img src="https://i.ytimg.com/vi/FgdQ3r-UfJw/maxresdefault.jpg" alt="Still from This Weekend Escalated Fast">
+  <iframe id="bgv" title="Background film" tabindex="-1" allow="autoplay; encrypted-media"></iframe>
+  <div class="cap">
+    <h1 class="d">This Weekend<br>Escalated Fast</h1>
+    <div class="row"><span class="meta">Austin &middot; 22:49</span><a class="play" href="https://www.youtube.com/watch?v=FgdQ3r-UfJw" data-yt="FgdQ3r-UfJw">&#9654; Watch</a></div>
+  </div>
+</header>
+
+<section class="sec series" aria-labelledby="ng">
+  <div class="wrap hd"><h2 class="d" id="ng">Northgate</h2><div class="ctl"><button id="pv" aria-label="Previous">&larr;</button><button id="nx" aria-label="Next">&rarr;</button></div></div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <h2 class="d h2">Contact</h2>
+    <div class="rows">
+      <span class="ph">Email <span class="meta">Placeholder: send me your address</span></span>
+      <span class="ph">LinkedIn <span class="meta">Placeholder: send me your link</span></span>
+      <a href="https://www.youtube.com/@DevMug">YouTube <span class="meta">@DevMug &#8599;</span></a>
+      <a href="https://www.instagram.com/dev.reelstf/">Instagram <span class="meta">@dev.reelstf &#8599;</span></a>
+    </div>
+    <div class="foot meta"><span>Devsashank Mugundhan &copy; <span id="yr"></span></span><a href="index.html">&larr; Home</a></div>
+  </div>
+</section>
+
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Video player"><button id="cl">Close</button><div class="box"><iframe id="pf" title="Video" allow="autoplay; encrypted-media; fullscreen"></iframe></div></div>
+
+<script src="site.js"></script>
+<script>
+{
+  const shorts=[
+    {id:"j3A6Q8Jrm8Y",t:"The LinkedIn Challenge"},
+    {id:"fv-MA1mq06k",t:"Pitch Yourself"},
+    {id:"WSmLTGzvAfc",t:"Answer or Get Punched"},
+    {id:"u4swKBzr5t0",t:"Northgate Never Misses"}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const st=document.getElementById("strip");
+  st.innerHTML=shorts.map(v=>`<a class="fr" href="https://www.youtube.com/shorts/${esc(v.id)}" data-yt="${esc(v.id)}" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/oar2.jpg" alt="Frame from ${esc(v.t)}"></div><span>${esc(v.t)}</span></a>`).join("");
+  st.querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>{if(!i.dataset.f){i.dataset.f=1;i.src=i.src.replace("oar2","hqdefault");}}));
+  const step=d=>{const f=st.querySelector(".fr");st.scrollBy({left:d*(f?f.offsetWidth+16:300),behavior:"smooth"});};
+  document.getElementById("pv").addEventListener("click",()=>step(-1));
+  document.getElementById("nx").addEventListener("click",()=>step(1));
+  st.tabIndex=0;st.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,bg=document.getElementById("bgv");
+  if(!calm&&innerWidth>1000&&!navigator.connection?.saveData){
+    bg.src="https://www.youtube-nocookie.com/embed/FgdQ3r-UfJw?autoplay=1&mute=1&loop=1&playlist=FgdQ3r-UfJw&controls=0&playsinline=1&start=60";
+    bg.addEventListener("load",()=>setTimeout(()=>bg.classList.add("on"),1500));
+  }
+}
+</script>
+</body>
+</html>

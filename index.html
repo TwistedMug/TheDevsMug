@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devsashank Mugundhan</title>
+<meta name="claude:search" content="A dark personal site home page with a giant two-line name over a slowly turning 3D wireframe ring. Below are a one-line statement, four numbered engineering projects with video stills, a full-bleed film teaser, YouTube shorts and a contact list. Styled like a hardware product page.">
+<meta name="description" content="Devsashank Mugundhan, engineer and filmmaker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* REGISTER A, home
+   IDEA   a hardware maker's launch page: one object on black, then the work as numbered units
+   PICTURE a turning wireframe ring behind the name (atmosphere only; to be replaced by a real photo)
+   COLOUR #0a0a0a, near-white ink, one orange for links and focus
+   TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
+   LAYOUT hero 1 screen; statement; 4 work rows; full-bleed film still; YouTube; contact */
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 50% at 50% 58%,#191919,#0a0a0a 70%)}
+.hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl)}
+.hero h1 span{display:block}
+.hero canvas{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(92vw,760px);height:min(92vw,760px);opacity:.75;pointer-events:none}
+.hero .meta{position:absolute;left:0;right:0;text-align:center}
+.hero .top{top:max(96px,13svh)}
+.hero .bot{bottom:16px;left:50%;right:auto;transform:translateX(-50%);display:inline-flex;align-items:center;min-height:44px;color:var(--soft)}
+.say{text-align:center}
+.say p{margin:0 auto;max-width:20em;font-size:clamp(26px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
+
+.work .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,.9fr);gap:12px 32px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .n{font:500 var(--s-meta) var(--fm);color:var(--mute)}
+.row h3{margin:0 0 6px;font-size:var(--s-h3);letter-spacing:-.02em;font-weight:500;transition:color var(--t) var(--ease)}
+.row p{margin:0;color:var(--soft);max-width:30em}
+.row .im{aspect-ratio:16/9;overflow:hidden;background:#151515}
+.row img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter var(--t) var(--ease),transform var(--t) var(--ease)}
+.row:hover h3{color:var(--hot)}
+.row:hover img{filter:none;transform:scale(1.02)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row .n{order:-1}}
+
+.tease{position:relative;display:block;height:min(88svh,820px);min-height:480px;overflow:hidden;background:#111}
+.tease img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tease:hover img{transform:scale(1.02)}
+.tease::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.8))}
+.tease .cap{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:#fff}
+.tease .d{font-size:clamp(64px,16vw,260px)}
+.tease .meta{color:#ddd}
+
+.yt .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.yt .shorts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.yt .sh .im{aspect-ratio:9/16;overflow:hidden;background:#151515}
+.yt .sh img{width:100%;height:100%;object-fit:cover;transition:transform var(--t) var(--ease)}
+.yt .sh:hover img{transform:scale(1.03)}
+.yt .sh span{display:block;margin-top:10px;font-size:15px}
+.yt .lede{margin:20px 0 28px;color:var(--soft);max-width:22em}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #3a3a3a;font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m);transition:border-color var(--t) var(--ease),color var(--t) var(--ease)}
+.btn:hover{border-color:var(--hot);color:var(--hot)}
+@media(max-width:760px){.yt .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="reg-a">
+<nav class="nav meta" aria-label="Main">
+  <a class="me" href="index.html" aria-current="page">Devsashank Mugundhan</a>
+  <a href="#work">Work</a>
+  <a href="film.html">Film</a>
+  <a class="opt" href="#youtube">YouTube</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <div class="meta top">Engineer &amp; filmmaker</div>
+  <h1 class="d"><span>Devsashank</span><span>Mugundhan</span></h1>
+  <canvas id="obj" aria-hidden="true"></canvas>
+  <a class="meta bot" href="#work">Selected work &darr;</a>
+</header>
+
+<section class="sec say">
+  <div class="wrap"><p>I program robots, write software, and make films.</p></div>
+</section>
+
+<section class="sec work" id="work">
+  <div class="wrap">
+    <div class="hd"><h2 class="d h2">Work</h2><span class="meta">Engineering &middot; 4 selected</span></div>
+    <div id="rows"></div>
+  </div>
+</section>
+
+<a class="tease" href="film.html" aria-label="Film page: This Weekend Escalated Fast">
+  <img src="https://i.ytimg.com/vi/FgdQ3r-UfJw/maxresdefault.jpg" alt="">
+  <div class="cap"><span class="d">Film</span><span class="meta">This Weekend Escalated Fast &rarr;</span></div>
+</a>
+
+<section class="sec yt" id="youtube">
+  <div class="wrap grid">
+    <div>
+      <h2 class="d h2">YouTube</h2>
+      <p class="lede">Vlogs and street interviews from Northgate.</p>
+      <a class="btn" href="https://www.youtube.com/@DevMug">@DevMug on YouTube &#8599;</a>
+    </div>
+    <div class="shorts">
+      <a class="sh" href="https://www.youtube.com/shorts/j3A6Q8Jrm8Y" data-yt="j3A6Q8Jrm8Y" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/j3A6Q8Jrm8Y/oar2.jpg" alt=""></div><span>The Northgate LinkedIn Challenge</span></a>
+      <a class="sh" href="https://www.youtube.com/shorts/WSmLTGzvAfc" data-yt="WSmLTGzvAfc" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/WSmLTGzvAfc/oar2.jpg" alt=""></div><span>Answer or get punched</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <h2 class="d h2">Contact</h2>
+    <div class="rows">
+      <span class="ph">Email <span class="meta">Placeholder: send me your address</span></span>
+      <span class="ph">LinkedIn <span class="meta">Placeholder: send me your link</span></span>
+      <a href="https://www.youtube.com/@DevMug">YouTube <span class="meta">@DevMug &#8599;</span></a>
+      <a href="https://www.instagram.com/dev.reelstf/">Instagram <span class="meta">@dev.reelstf &#8599;</span></a>
+    </div>
+    <div class="foot meta"><span>Devsashank Mugundhan &copy; <span id="yr"></span></span><a href="film.html">Film &rarr;</a></div>
+  </div>
+</section>
+
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Video player"><button id="cl">Close</button><div class="box"><iframe id="pf" title="Video" allow="autoplay; encrypted-media; fullscreen"></iframe></div></div>
+
+<script src="site.js"></script>
+<script>
+{
+  const work=[
+    {id:"VjyUK_LLISA",t:"TSA On Demand Video, 2025",d:"Competition entry for the TSA On Demand Video event."},
+    {id:"DMSP_lFKJLI",t:"Data Structures Project",d:"Software project, May 2023."},
+    {id:"2FDTwnxErKk",t:"Maze Solver",d:"Robot programmed with loops and My Blocks to solve the expert maze in Virtual Robotics Toolkit."},
+    {id:"yFcQxZa7PiQ",t:"TSA On Demand Video, 2024",d:"Team entry with Dia Anand, Lounsin Venkataramanan and Ashrith Talluri."}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("rows").innerHTML=work.map((w,i)=>`<a class="row" href="https://www.youtube.com/watch?v=${esc(w.id)}" data-yt="${esc(w.id)}"><span class="n">0${i+1}</span><div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(w.id)}/hqdefault.jpg" alt="Still from ${esc(w.t)}"></div></a>`).join("");
+
+  /* wireframe ring: atmosphere only */
+  const cv=document.getElementById("obj"),cx=cv.getContext("2d");
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const R=1,r=.42,U=48,V=20,pts=[];
+  for(let i=0;i<U;i++)for(let j=0;j<V;j++){const u=i/U*Math.PI*2,v=j/V*Math.PI*2;pts.push([(R+r*Math.cos(v))*Math.cos(u),(R+r*Math.cos(v))*Math.sin(u),r*Math.sin(v)]);}
+  let W=0,H=0,t=2.2,vis=true;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
+  const draw=()=>{
+    if(!W)return;cx.clearRect(0,0,W,H);
+    const ca=Math.cos(t),sa=Math.sin(t),b=Math.sin(t*.4)*.5+1.1,cb=Math.cos(b),sb=Math.sin(b),s=W*.34;
+    const P=pts.map(([x,y,z])=>{const X=x*ca-y*sa,Y=x*sa+y*ca,Y2=Y*cb-z*sb,Z2=Y*sb+z*cb,k=3/(3+Z2);return [W/2+X*s*k,H/2+Y2*s*k,Z2];});
+    const seg=(p,q)=>{const d=(p[2]+q[2])/2;cx.strokeStyle=d<0?`rgba(255,255,255,${(.7-d*.3).toFixed(2)})`:`rgba(255,91,35,${(.55-d*.3).toFixed(2)})`;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();};
+    cx.lineWidth=1;
+    for(let i=0;i<U;i++)for(let j=0;j<V;j++){const k=i*V+j;seg(P[k],P[i*V+(j+1)%V]);seg(P[k],P[((i+1)%U)*V+j]);}
+  };
+  const ro=new ResizeObserver(()=>{size();draw();});ro.observe(cv);
+  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;});io.observe(cv);
+  const loop=()=>{if(vis){t+=.003;draw();}requestAnimationFrame(loop);};
+  size();draw();if(!calm)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
