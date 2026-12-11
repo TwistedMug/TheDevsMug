@@ -1,5 +1,5 @@
 // Hero scene: a mirrorless vlog camera, a robotic hand, an open laptop and puzzle pieces
-// floating behind the name. Pieces are pushed away from the cursor and drift back.
+// floating behind the name. Every object wanders freely, bounces off the edges and is pushed away by the cursor.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -17,21 +17,23 @@ const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
 cam.position.set(0, 0, 12);
 
 // light: cool key from top-left, warm orange rim from behind-right, soft fill
-scene.add(new THREE.HemisphereLight(0xdfe4ea, 0x0a0a0a, 0.7));
-const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 8); scene.add(key);
+scene.add(new THREE.HemisphereLight(0xeef1f5, 0x202226, 1.4));
+const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-4, 6, 8); scene.add(key);
 const rim = new THREE.DirectionalLight(0xff5b23, 2.4); rim.position.set(5, -2, -6); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(3, 1, 10); scene.add(fill);
+const back = new THREE.DirectionalLight(0xffffff, 2.0); back.position.set(-6, 3, -6); scene.add(back);   // white rim lifts silhouettes off the black
 
 // materials
 const M = {
-  body: new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.55, metalness: 0.25 }),
-  black: new THREE.MeshStandardMaterial({ color: 0x0d0d0e, roughness: 0.4, metalness: 0.4 }),
+  body: new THREE.MeshStandardMaterial({ color: 0x4a4d54, roughness: 0.5, metalness: 0.2 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x2a2c31, roughness: 0.4, metalness: 0.3 }),
   glass: new THREE.MeshStandardMaterial({ color: 0x0a1018, roughness: 0.05, metalness: 0.9 }),
-  metal: new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.3, metalness: 0.9 }),
-  alu: new THREE.MeshStandardMaterial({ color: 0x6d7178, roughness: 0.35, metalness: 0.85 }),
+  metal: new THREE.MeshStandardMaterial({ color: 0xc8ccd2, roughness: 0.3, metalness: 0.7 }),
+  alu: new THREE.MeshStandardMaterial({ color: 0xb4b8bf, roughness: 0.35, metalness: 0.6 }),
   hot: new THREE.MeshStandardMaterial({ color: 0xff5b23, roughness: 0.45, metalness: 0.2 }),
   white: new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.6, metalness: 0.05 }),
 };
-const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 });
+const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
 const withEdges = (o) => { o.traverse(c => { if (c.isMesh) c.add(new THREE.LineSegments(new THREE.EdgesGeometry(c.geometry, 35), edgeMat)); }); return o; };
 
@@ -110,12 +112,15 @@ const items = [];
 const add = (obj, nx, ny, scale, opt = {}) => {
   obj.scale.setScalar(scale); scene.add(obj);
   items.push({ obj, nx, ny, z: opt.z || 0, off: new THREE.Vector3(), vel: new THREE.Vector3(), spin: new THREE.Vector3(...(opt.spin || [0.002, 0.003, 0.001])),
-    rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), home: new THREE.Vector3(...(opt.rot || [0, 0, 0])), ang: new THREE.Vector3(), kick: new THREE.Vector3(), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1 });
+    rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), home: new THREE.Vector3(...(opt.rot || [0, 0, 0])), ang: new THREE.Vector3(), kick: new THREE.Vector3(), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1,
+    vx: 0, vy: 0, tv: new THREE.Vector2(), cruise: opt.drift ? 0.0016 : 0.0007 });
+  newCourse(items[items.length - 1]);
 };
+function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a), Math.sin(a)).multiplyScalar(it.cruise * (0.6 + Math.random() * 0.8)); }
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
 add(makeHand(), 0.66, -0.2, 1.05, { rot: [0.2, -0.5, 0.25], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
 add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -1, r: 1.7 });
-const pieceMats = [M.body, M.body, M.alu, M.white, M.hot];
+const pieceMats = [M.white, M.alu, M.hot, M.white, M.body];
 for (let i = 0; i < 16; i++) {
   const p = withEdges(new THREE.Mesh(pieceGeometry(i * 37 + 5), pieceMats[i % pieceMats.length]));
   let nx, ny; do { nx = Math.random() * 1.9 - 0.95; ny = Math.random() * 1.8 - 0.9; } while (Math.abs(nx) < 0.3 && Math.abs(ny) < 0.25);
@@ -133,10 +138,7 @@ const resize = () => {
   items.forEach(it => { it.k = it.drift ? 1 : Math.max(0.5, k); });
 };
 const home = (it) => {
-  const portrait = cam.aspect < 0.8;
-  let nx = it.nx, ny = it.ny;
-  if (portrait && !it.drift) { nx *= 0.55; ny = ny > 0 ? Math.max(ny, 0.62) : Math.min(ny, -0.6); }   // stack above and below the name
-  return new THREE.Vector3(nx * halfW * 0.82, ny * halfH * 0.82, it.z);
+  return new THREE.Vector3(it.nx * halfW * 0.85, it.ny * halfH * 0.85, it.z);
 };
 
 // --- pointer repel ---
@@ -155,28 +157,29 @@ function step(dt) {
   const rect = cv.getBoundingClientRect();
   const atTop = hero.getBoundingClientRect().top > -40;                          // only repel before the zoom starts
   for (const it of items) {
-    const h = home(it);
-    if (it.drift) {                                                                  // slow random wander, bounded
-      it.nx += it.dv.x * dt; it.ny += it.dv.y * dt;
-      if (Math.abs(it.nx) > 1) it.dv.x *= -1; if (Math.abs(it.ny) > 1) it.dv.y *= -1;
-      if (Math.random() < 0.004) it.dv.set((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004);
+    if (Math.random() < 0.003 * dt) newCourse(it);                                    // wander: change course now and then
+    it.vx += (it.tv.x - it.vx) * 0.01 * dt; it.vy += (it.tv.y - it.vy) * 0.01 * dt;  // ease back to cruise after a push
+    if (!it.drift) for (const o of items) {                                          // big objects keep some space between them
+      if (o === it || o.drift) continue;
+      const ex = it.nx - o.nx, ey = it.ny - o.ny, e = Math.hypot(ex, ey);
+      if (e < 0.8 && e > 0.001) { it.vx += ex / e * (0.8 - e) * 0.0004 * dt; it.vy += ey / e * (0.8 - e) * 0.0004 * dt; }
     }
     if (ptr.on && atTop) {
       v3.copy(it.obj.position).project(cam);
       const sx = rect.left + (v3.x + 1) / 2 * rect.width, sy = rect.top + (1 - v3.y) / 2 * rect.height;
       const dx = sx - ptr.x, dy = sy - ptr.y, d = Math.hypot(dx, dy), R = 120 + 90 * it.r * it.obj.scale.x;
       if (d < R && d > 0.1) {
-        const f = (1 - d / R) ** 2 * 0.9 * dt / pxPerUnit * 40;
-        const m = it.drift ? 1 : 0.45;                                               // big objects are heavier
-        it.vel.x += dx / d * f * m; it.vel.y -= dy / d * f * m;
+        const f = (1 - d / R) ** 2 * dt * (it.drift ? 1.6 : 0.7);                   // px per frame; big objects are heavier
+        it.vx += dx / d * f / (halfW * 0.85 * pxPerUnit); it.vy -= dy / d * f / (halfH * 0.85 * pxPerUnit);
         it.kick.z += (dx / d) * (it.drift ? 0.0006 : 0.00025) * dt;
       }
     }
-    it.vel.addScaledVector(it.off, -0.012 * dt);                                     // spring home
-    it.vel.multiplyScalar(Math.pow(0.9, dt));
-    it.off.addScaledVector(it.vel, dt);
+    it.nx += it.vx * dt; it.ny += it.vy * dt;
+    if (Math.abs(it.nx) > 1) { it.nx = Math.sign(it.nx); it.vx = -it.vx * 0.6; it.tv.x = -Math.sign(it.nx) * Math.abs(it.tv.x); }   // bounce off the edges
+    if (Math.abs(it.ny) > 1) { it.ny = Math.sign(it.ny); it.vy = -it.vy * 0.6; it.tv.y = -Math.sign(it.ny) * Math.abs(it.tv.y); }
+    const h = home(it);
     it.bob += 0.012 * dt;
-    it.obj.position.set(h.x + it.off.x, h.y + it.off.y + Math.sin(it.bob) * 0.08, h.z);
+    it.obj.position.set(h.x, h.y + Math.sin(it.bob) * 0.08, h.z);
     it.obj.scale.setScalar((it.base ??= it.obj.scale.x) * it.k);
     if (it.drift) {                                                                 // pieces tumble freely
       it.rot.addScaledVector(it.spin, dt).addScaledVector(it.kick, dt);
