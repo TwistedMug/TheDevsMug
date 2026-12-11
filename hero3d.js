@@ -88,18 +88,20 @@ function makeLaptop() {
 
 // --- puzzle piece: square with two tabs and two blanks, extruded and bevelled ---
 function pieceGeometry(seed) {
-  const sh = new THREE.Shape(), t = 0.22;
+  const sh = new THREE.Shape();
+  // classic jigsaw edge from a to b; out = +1 knob, -1 hole
   const side = (ax, ay, bx, by, out) => {
-    const mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay, nx = -dy * out, ny = dx * out;
-    sh.lineTo(ax + dx * 0.36, ay + dy * 0.36);
-    sh.bezierCurveTo(ax + dx * 0.3 + nx * t * 2, ay + dy * 0.3 + ny * t * 2, mx - dx * 0.25 + nx * t * 3.2, my - dy * 0.25 + ny * t * 3.2, mx + nx * t * 3.2, my + ny * t * 3.2);
-    sh.bezierCurveTo(mx + dx * 0.25 + nx * t * 3.2, my + dy * 0.25 + ny * t * 3.2, ax + dx * 0.7 + nx * t * 2, ay + dy * 0.7 + ny * t * 2, ax + dx * 0.64, ay + dy * 0.64);
+    const dx = bx - ax, dy = by - ay, nx = dy * out, ny = -dx * out;
+    const P = (u, v) => [ax + dx * u + nx * v, ay + dy * u + ny * v];
+    sh.lineTo(...P(0.36, 0));
+    sh.bezierCurveTo(...P(0.42, 0.04), ...P(0.3, 0.24), ...P(0.5, 0.25));
+    sh.bezierCurveTo(...P(0.7, 0.24), ...P(0.58, 0.04), ...P(0.64, 0));
     sh.lineTo(bx, by);
   };
-  const o = [1, -1, 1, -1].map((v, i) => ((seed >> i) & 1 ? v : -v));
+  const o = [0, 1, 2, 3].map(i => ((seed >> i) & 1 ? 1 : -1));
   sh.moveTo(-0.5, -0.5);
   side(-0.5, -0.5, 0.5, -0.5, o[0]); side(0.5, -0.5, 0.5, 0.5, o[1]); side(0.5, 0.5, -0.5, 0.5, o[2]); side(-0.5, 0.5, -0.5, -0.5, o[3]);
-  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2, curveSegments: 10 });
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2, curveSegments: 12 });
   g.center(); return g;
 }
 
