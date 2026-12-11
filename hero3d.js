@@ -110,7 +110,7 @@ const items = [];
 const add = (obj, nx, ny, scale, opt = {}) => {
   obj.scale.setScalar(scale); scene.add(obj);
   items.push({ obj, nx, ny, z: opt.z || 0, off: new THREE.Vector3(), vel: new THREE.Vector3(), spin: new THREE.Vector3(...(opt.spin || [0.002, 0.003, 0.001])),
-    rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1 });
+    rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), home: new THREE.Vector3(...(opt.rot || [0, 0, 0])), ang: new THREE.Vector3(), kick: new THREE.Vector3(), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1 });
 };
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
 add(makeHand(), 0.66, -0.2, 1.05, { rot: [0.2, -0.5, 0.25], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
@@ -167,8 +167,9 @@ function step(dt) {
       const dx = sx - ptr.x, dy = sy - ptr.y, d = Math.hypot(dx, dy), R = 120 + 90 * it.r * it.obj.scale.x;
       if (d < R && d > 0.1) {
         const f = (1 - d / R) ** 2 * 0.9 * dt / pxPerUnit * 40;
-        it.vel.x += dx / d * f; it.vel.y -= dy / d * f;
-        it.spin.z += (dx / d) * 0.0006 * dt;
+        const m = it.drift ? 1 : 0.45;                                               // big objects are heavier
+        it.vel.x += dx / d * f * m; it.vel.y -= dy / d * f * m;
+        it.kick.z += (dx / d) * (it.drift ? 0.0006 : 0.00025) * dt;
       }
     }
     it.vel.addScaledVector(it.off, -0.012 * dt);                                     // spring home
@@ -177,9 +178,17 @@ function step(dt) {
     it.bob += 0.012 * dt;
     it.obj.position.set(h.x + it.off.x, h.y + it.off.y + Math.sin(it.bob) * 0.08, h.z);
     it.obj.scale.setScalar((it.base ??= it.obj.scale.x) * it.k);
-    it.rot.addScaledVector(it.spin, dt);
-    it.spin.z *= Math.pow(0.995, dt);
-    it.obj.rotation.set(it.rot.x + Math.sin(it.bob * 0.7) * 0.06, it.rot.y, it.rot.z);
+    if (it.drift) {                                                                 // pieces tumble freely
+      it.rot.addScaledVector(it.spin, dt).addScaledVector(it.kick, dt);
+      it.kick.multiplyScalar(Math.pow(0.97, dt));
+    } else {                                                                        // big objects sway about their hero angle
+      it.ang.addScaledVector(it.kick, dt);
+      it.kick.addScaledVector(it.ang, -0.004 * dt).multiplyScalar(Math.pow(0.97, dt));
+      it.rot.set(it.home.x + it.ang.x + Math.sin(it.bob * 0.7) * 0.06,
+                 it.home.y + it.ang.y + Math.sin(it.bob * 0.45 + 1) * 0.22,
+                 it.home.z + it.ang.z + Math.sin(it.bob * 0.6 + 2) * 0.05);
+    }
+    it.obj.rotation.set(it.rot.x, it.rot.y, it.rot.z);
   }
 }
 function render(dt) { if (dt) step(dt); renderer.render(scene, cam); }
