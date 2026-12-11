@@ -16,7 +16,7 @@
    PICTURE a turning 3D wireframe ring behind the giant name; on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
-   LAYOUT hero 1 screen, statement appears centred once the zoom fills the screen; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
+   LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
 .hero{position:relative;height:320svh}
 .hero .stick{position:sticky;top:0;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
 .hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:0 #fff;paint-order:stroke fill}
@@ -25,8 +25,8 @@
 .hero.still{height:auto}
 .hero.still .stick{position:relative}
 .hero canvas{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(92vw,760px);height:min(92vw,760px);pointer-events:none;z-index:0}
-.hero .say{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:0 var(--gut);text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:500;opacity:0;pointer-events:none}
-.hero.still .say{position:absolute;inset:auto 0 32px;font-size:clamp(22px,2.6vw,34px);opacity:1}
+.hero .say{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw - 2*var(--gut),16em);margin:0;text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:500;color:#f4f4f4;transform-origin:50% 50%;pointer-events:none}
+.hero.still .say{left:0;right:0;top:auto;bottom:32px;width:auto;font-size:clamp(22px,2.6vw,34px);transform:none}
 
 .work .hd{margin-bottom:clamp(32px,4vw,56px)}
 /* one lead build, then two smaller ones: the sequence steps down in scale */
@@ -74,7 +74,8 @@
   <div class="stick"><div class="stage" id="stage">
   <h1 class="d"><span>Devsa<span id="tg">s</span>hank</span><span>Mugundhan</span></h1>
   <canvas id="obj" aria-hidden="true"></canvas>
-  </div><p class="say" id="say">I make doohickeys and film people.</p></div>
+  <p class="say" id="say">I make doohickeys and film people.</p>
+  </div></div>
 </header>
 
 
@@ -161,8 +162,10 @@
     const stem=tb.height*.13;
     ox=tb.left-hb.left+tb.width*.5;oy=tb.top-hb.top+tb.height*.47;
     st.style.transformOrigin=ox+"px "+oy+"px";
+    say.style.left=ox+"px";say.style.top=oy+"px";
     tx=innerWidth/2-(hb.left+ox);ty=innerHeight/2-(hb.top+oy);
     S=Math.max(innerWidth/stem,innerHeight/(tb.height*.5))*2.2;
+    say.style.transform=`translate(-50%,-50%) scale(${(1/S).toFixed(6)})`;
   };
   const cl=v=>Math.min(1,Math.max(0,v));
   const frame=()=>{
@@ -173,7 +176,6 @@
     const a=f*(1-cl((z-.85)/.15));h1.style.webkitTextStroke=`${(3*f).toFixed(2)}px rgba(255,255,255,${a.toFixed(3)})`;
     st.style.transform=`translate(${(tx*m).toFixed(1)}px,${(ty*m).toFixed(1)}px) scale(${Math.pow(S,z*z).toFixed(4)})`;
     cv.style.opacity=(1-cl((p-.45)/.3)).toFixed(3);
-    const q=cl((p-.8)/.12);say.style.opacity=q.toFixed(3);say.style.transform=`translateY(${((1-q)*24).toFixed(1)}px)`;
   };
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
   if(calm){hero.classList.add("still");}
