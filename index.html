@@ -13,7 +13,7 @@
 <style>
 /* REGISTER A, home
    IDEA   a maker's launch page: the name, then the work itself, then a short sequence of builds
-   PICTURE a turning 3D wireframe ring behind the giant name; on scroll the name turns to an outline and the view flies into the S next to the H until it fills the screen (owner's design)
+   PICTURE a turning 3D wireframe ring behind the giant name; on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
    LAYOUT hero 1 screen; statement; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
@@ -21,6 +21,7 @@
 .hero .stick{position:sticky;top:0;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
 .hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:0 #fff;paint-order:stroke fill}
 .hero h1>span{display:block}
+.hero .stage{position:absolute;inset:0;display:grid;place-items:center}
 .hero.still{height:auto}
 .hero.still .stick{position:relative}
 .hero canvas{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(92vw,760px);height:min(92vw,760px);pointer-events:none;z-index:0}
@@ -70,10 +71,10 @@
 </nav>
 
 <header class="hero" id="hero">
-  <div class="stick">
+  <div class="stick"><div class="stage" id="stage">
   <h1 class="d"><span>Devsa<span id="tg">s</span>hank</span><span>Mugundhan</span></h1>
   <canvas id="obj" aria-hidden="true"></canvas>
-  </div>
+  </div></div>
 </header>
 
 <section class="sec say">
@@ -155,14 +156,14 @@
   size();draw();if(!calm)requestAnimationFrame(loop);
 
   /* scroll zoom: name turns to a white outline, then the camera flies into the spine of the S next to the H until it fills the screen */
-  const hero=document.getElementById("hero"),h1=hero.querySelector("h1"),tg=document.getElementById("tg");
+  const hero=document.getElementById("hero"),st=document.getElementById("stage"),h1=hero.querySelector("h1"),tg=document.getElementById("tg");
   let ox=0,oy=0,tx=0,ty=0,S=60,ticking=false;
   const measure=()=>{
-    h1.style.transform="none";
-    const hb=h1.getBoundingClientRect(),tb=tg.getBoundingClientRect();
+    st.style.transform="none";
+    const hb=st.getBoundingClientRect(),tb=tg.getBoundingClientRect();
     const stem=tb.height*.13;
     ox=tb.left-hb.left+tb.width*.5;oy=tb.top-hb.top+tb.height*.47;
-    h1.style.transformOrigin=ox+"px "+oy+"px";
+    st.style.transformOrigin=ox+"px "+oy+"px";
     tx=innerWidth/2-(hb.left+ox);ty=innerHeight/2-(hb.top+oy);
     S=Math.max(innerWidth/stem,innerHeight/(tb.height*.5))*2.2;
   };
@@ -173,8 +174,8 @@
     const f=cl((p-.3)/.3),z=cl((p-.12)/.88),m=z*z*(3-2*z);
     const c=Math.round(244-234*f);h1.style.color=`rgb(${c},${c},${c})`;
     const a=f*(1-cl((z-.85)/.15));h1.style.webkitTextStroke=`${(3*f).toFixed(2)}px rgba(255,255,255,${a.toFixed(3)})`;
-    h1.style.transform=`translate(${(tx*m).toFixed(1)}px,${(ty*m).toFixed(1)}px) scale(${Math.pow(S,z*z).toFixed(4)})`;
-    cv.style.opacity=(1-cl(p/.25)).toFixed(3);
+    st.style.transform=`translate(${(tx*m).toFixed(1)}px,${(ty*m).toFixed(1)}px) scale(${Math.pow(S,z*z).toFixed(4)})`;
+    cv.style.opacity=(1-cl((p-.45)/.3)).toFixed(3);
   };
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
   if(calm){hero.classList.add("still");}
