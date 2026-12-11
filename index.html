@@ -13,7 +13,7 @@
 <style>
 /* REGISTER A, home
    IDEA   a maker's launch page: the name, then the work itself, then a short sequence of builds
-   PICTURE a turning 3D wireframe ring behind the giant name; on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
+   PICTURE a floating vlog camera, robotic hand, open laptop and puzzle pieces behind the giant name (pushed away by the cursor); on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
    LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
@@ -24,7 +24,7 @@
 .hero .stage{position:absolute;inset:0;display:grid;place-items:center}
 .hero.still{height:auto}
 .hero.still .stick{position:relative}
-.hero canvas{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(92vw,760px);height:min(92vw,760px);pointer-events:none;z-index:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hero .say{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw - 2*var(--gut),16em);margin:0;text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:500;color:#f4f4f4;transform-origin:50% 50%;pointer-events:none}
 .hero.still .say{left:0;right:0;top:auto;bottom:32px;width:auto;font-size:clamp(22px,2.6vw,34px);transform:none}
 
@@ -121,6 +121,7 @@
 <div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Video player"><button id="cl">Close</button><div class="box"><iframe id="pf" title="Video" allow="autoplay; encrypted-media; fullscreen"></iframe></div></div>
 
 <script src="site.js"></script>
+<script type="module" src="hero3d.js"></script>
 <script>
 {
   const work=[
@@ -133,25 +134,8 @@
   document.getElementById("rows").innerHTML=work.map(w=>`<a class="row" href="https://www.youtube.com/watch?v=${esc(w.id)}" data-yt="${esc(w.id)}"><div><span class="meta k">${w.k}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(w.id)}/hqdefault.jpg" alt="Still from ${esc(w.t)}"></div></a>`).join("");
 
 
-  /* 3D wireframe ring: the owner's chosen hero object */
-  const cv=document.getElementById("obj"),cx=cv.getContext("2d");
+  const cv=document.getElementById("obj");
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const R=1,r=.42,U=48,V=20,pts=[];
-  for(let i=0;i<U;i++)for(let j=0;j<V;j++){const u=i/U*Math.PI*2,v=j/V*Math.PI*2;pts.push([(R+r*Math.cos(v))*Math.cos(u),(R+r*Math.cos(v))*Math.sin(u),r*Math.sin(v)]);}
-  let W=0,H=0,t=2.2,vis=true;
-  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
-  const draw=()=>{
-    if(!W)return;cx.clearRect(0,0,W,H);
-    const ca=Math.cos(t),sa=Math.sin(t),b=Math.sin(t*.4)*.5+1.1,cb=Math.cos(b),sb=Math.sin(b),s=W*.34;
-    const P=pts.map(([x,y,z])=>{const X=x*ca-y*sa,Y=x*sa+y*ca,Y2=Y*cb-z*sb,Z2=Y*sb+z*cb,k=3/(3+Z2);return [W/2+X*s*k,H/2+Y2*s*k,Z2];});
-    const seg=(p,q)=>{const d=(p[2]+q[2])/2;cx.strokeStyle=d<0?`rgba(255,255,255,${(.7-d*.3).toFixed(2)})`:`rgba(255,91,35,${(.55-d*.3).toFixed(2)})`;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();};
-    cx.lineWidth=1;
-    for(let i=0;i<U;i++)for(let j=0;j<V;j++){const k=i*V+j;seg(P[k],P[i*V+(j+1)%V]);seg(P[k],P[((i+1)%U)*V+j]);}
-  };
-  const ro=new ResizeObserver(()=>{size();draw();});ro.observe(cv);
-  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;});io.observe(cv);
-  const loop=()=>{if(vis&&!document.hidden){t+=.003;draw();}requestAnimationFrame(loop);};
-  size();draw();if(!calm)requestAnimationFrame(loop);
 
   /* scroll zoom: name turns to a white outline, then the camera flies into the spine of the S next to the H until it fills the screen */
   const hero=document.getElementById("hero"),st=document.getElementById("stage"),say=document.getElementById("say"),h1=hero.querySelector("h1"),tg=document.getElementById("tg");
