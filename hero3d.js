@@ -1,7 +1,7 @@
 // Hero scene: a mirrorless vlog camera, a robotic hand, an open laptop and puzzle pieces
 // floating behind the name. Pieces are pushed away from the cursor and drift back.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { RoundedBoxGeometry } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js";
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const cv = document.getElementById("obj");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
