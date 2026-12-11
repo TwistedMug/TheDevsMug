@@ -19,7 +19,7 @@
    LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
 .hero{position:relative;height:320svh}
 .hero .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:.09em #0a0a0a;paint-order:stroke fill}
+.hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:.045em #0a0a0a;paint-order:stroke fill}
 .hero h1>span{display:block}
 .hero .stage{position:absolute;inset:0;display:grid;place-items:center}
 .hero.still{height:auto}
@@ -159,7 +159,7 @@
     const r=hero.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
     const f=cl((p-.26)/.27),z=cl((p-.1)/.7),m=z*z*(3-2*z);
     const c=Math.round(244-234*f);h1.style.color=`rgb(${c},${c},${c})`;
-    const a=(1-f)+f*(1-cl((z-.85)/.15)),w=fs*.09*(1-f)+3*f,k=Math.round(10+245*f);   // black cut-out outline at rest, white outline on the zoom
+    const a=(1-f)+f*(1-cl((z-.85)/.15)),w=fs*.045*(1-f)+3*f,k=Math.round(10+245*f);   // black cut-out outline at rest, white outline on the zoom
     h1.style.webkitTextStroke=`${w.toFixed(2)}px rgba(${k},${k},${k},${a.toFixed(3)})`;
     st.style.transform=`translate(${(tx*m).toFixed(1)}px,${(ty*m).toFixed(1)}px) scale(${Math.pow(S,z*z).toFixed(4)})`;
     cv.style.opacity=(1-cl((p-.45)/.3)).toFixed(3);
