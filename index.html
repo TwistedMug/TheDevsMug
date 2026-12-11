@@ -18,7 +18,7 @@
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
    LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
 .hero{position:relative;height:320svh}
-.hero .stick{position:sticky;top:0;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.hero .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:0 #fff;paint-order:stroke fill}
 .hero h1>span{display:block}
 .hero .stage{position:absolute;inset:0;display:grid;place-items:center}
@@ -163,7 +163,7 @@
     ox=tb.left-hb.left+tb.width*.5;oy=tb.top-hb.top+tb.height*.47;
     st.style.transformOrigin=ox+"px "+oy+"px";
     say.style.left=ox+"px";say.style.top=oy+"px";
-    tx=innerWidth/2-(hb.left+ox);ty=innerHeight/2-(hb.top+oy);
+    tx=hb.width/2-ox;ty=hb.height/2-oy;
     S=Math.max(innerWidth/stem,innerHeight/(tb.height*.5))*2.2;
     say.style.transform=`translate(-50%,-50%) scale(${(1/S).toFixed(6)})`;
   };
