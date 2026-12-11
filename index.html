@@ -13,20 +13,14 @@
 <style>
 /* REGISTER A, home
    IDEA   a maker's launch page: the name, then the work itself, then a short sequence of builds
-   PICTURE the TSA On Demand Video 2025 poster frame, large, bleeding off the right edge; click plays it
+   PICTURE a slowly turning 3D wireframe ring behind the giant name (owner's choice)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
-   LAYOUT hero 1 screen; statement; 3 work rows (lead + 2); full-bleed film still; one YouTube video; contact */
-.hero{padding:clamp(96px,14svh,140px) 0 0}
-.hero h1{padding:0 var(--gut);font-size:var(--s-xl)}
+   LAYOUT hero 1 screen; statement; 4 work rows (lead + 3); full-bleed film still; one YouTube video; contact */
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);text-shadow:0 2px 30px rgba(0,0,0,.6)}
 .hero h1 span{display:block}
-.hero .fr{display:block;margin:clamp(24px,3.5vw,48px) 0 0 auto;width:min(100% - clamp(var(--gut),14vw,260px),78svh*16/9)}
-.hero .fr .im{aspect-ratio:16/9;overflow:hidden;background:#151515}
-.hero .fr img{width:100%;height:100%;object-fit:cover;transition:transform var(--t) var(--ease)}
-.hero .fr:hover img{transform:scale(1.02)}
-.hero .fr .meta{display:flex;align-items:center;min-height:44px;margin-top:8px;color:var(--soft);transition:color var(--t) var(--ease)}
-.hero .fr:hover .meta{color:var(--hot)}
-@media(max-width:600px){.hero .fr{width:calc(100% - var(--gut))}}
+.hero canvas{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(92vw,760px);height:min(92vw,760px);pointer-events:none;z-index:0}
 .say{text-align:center}
 .say p{margin:0 auto;max-width:20em;text-wrap:balance;font-size:clamp(26px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
 
@@ -74,10 +68,7 @@
 
 <header class="hero">
   <h1 class="d"><span>Devsashank</span><span>Mugundhan</span></h1>
-  <a class="fr" href="https://www.youtube.com/watch?v=VjyUK_LLISA" data-yt="VjyUK_LLISA">
-    <div class="im"><img src="https://i.ytimg.com/vi/VjyUK_LLISA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/VjyUK_LLISA/hqdefault.jpg'" alt="Still from TSA On Demand Video, 2025" width="1280" height="720" fetchpriority="high"></div>
-    <span class="meta">TSA On Demand Video, 2025 &middot; Play</span>
-  </a>
+  <canvas id="obj" aria-hidden="true"></canvas>
 </header>
 
 <section class="sec say">
@@ -114,10 +105,10 @@
   <div class="wrap">
     <h2 class="d h2">Contact</h2>
     <div class="rows">
+      <a href="mailto:devsashank2007@gmail.com">Email <span class="meta">devsashank2007@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/devmug/">LinkedIn <span class="meta">in/devmug &#8599;</span></a>
       <a href="https://www.youtube.com/@DevMug">YouTube <span class="meta">@DevMug &#8599;</span></a>
       <a href="https://www.instagram.com/dev.reelstf/">Instagram <span class="meta">@dev.reelstf &#8599;</span></a>
-      <span class="ph">Email <span class="meta">Placeholder</span></span>
-      <span class="ph">LinkedIn <span class="meta">Placeholder</span></span>
     </div>
     <div class="foot meta"><span>Devsashank Mugundhan &copy; <span id="yr"></span></span><a href="film.html">Film &rarr;</a></div>
   </div>
@@ -129,6 +120,7 @@
 <script>
 {
   const work=[
+    {id:"VjyUK_LLISA",k:"Video &middot; Competition entry",t:"TSA On Demand Video, 2025",d:"Entry for the TSA On Demand Video event."},
     {id:"2FDTwnxErKk",k:"Robotics &middot; Simulation",t:"Maze Solver",d:"A simulated robot, programmed with loops and My Blocks in Virtual Robotics Toolkit."},
     {id:"DMSP_lFKJLI",k:"Software &middot; May 2023",t:"Data Structures Project",d:"Placeholder"},
     {id:"yFcQxZa7PiQ",k:"Video &middot; Competition entry",t:"TSA On Demand Video, 2024",d:"With Dia Anand, Lounsin Venkataramanan and Ashrith Talluri."}
@@ -136,6 +128,26 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("rows").innerHTML=work.map(w=>`<a class="row" href="https://www.youtube.com/watch?v=${esc(w.id)}" data-yt="${esc(w.id)}"><div><span class="meta k">${w.k}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(w.id)}/hqdefault.jpg" alt="Still from ${esc(w.t)}"></div></a>`).join("");
 
+
+  /* 3D wireframe ring: the owner's chosen hero object */
+  const cv=document.getElementById("obj"),cx=cv.getContext("2d");
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const R=1,r=.42,U=48,V=20,pts=[];
+  for(let i=0;i<U;i++)for(let j=0;j<V;j++){const u=i/U*Math.PI*2,v=j/V*Math.PI*2;pts.push([(R+r*Math.cos(v))*Math.cos(u),(R+r*Math.cos(v))*Math.sin(u),r*Math.sin(v)]);}
+  let W=0,H=0,t=2.2,vis=true;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
+  const draw=()=>{
+    if(!W)return;cx.clearRect(0,0,W,H);
+    const ca=Math.cos(t),sa=Math.sin(t),b=Math.sin(t*.4)*.5+1.1,cb=Math.cos(b),sb=Math.sin(b),s=W*.34;
+    const P=pts.map(([x,y,z])=>{const X=x*ca-y*sa,Y=x*sa+y*ca,Y2=Y*cb-z*sb,Z2=Y*sb+z*cb,k=3/(3+Z2);return [W/2+X*s*k,H/2+Y2*s*k,Z2];});
+    const seg=(p,q)=>{const d=(p[2]+q[2])/2;cx.strokeStyle=d<0?`rgba(255,255,255,${(.7-d*.3).toFixed(2)})`:`rgba(255,91,35,${(.55-d*.3).toFixed(2)})`;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();};
+    cx.lineWidth=1;
+    for(let i=0;i<U;i++)for(let j=0;j<V;j++){const k=i*V+j;seg(P[k],P[i*V+(j+1)%V]);seg(P[k],P[((i+1)%U)*V+j]);}
+  };
+  const ro=new ResizeObserver(()=>{size();draw();});ro.observe(cv);
+  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;});io.observe(cv);
+  const loop=()=>{if(vis&&!document.hidden){t+=.003;draw();}requestAnimationFrame(loop);};
+  size();draw();if(!calm)requestAnimationFrame(loop);
 }
 </script>
 </body>
