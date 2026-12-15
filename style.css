@@ -23,7 +23,7 @@ img[data-dead]{visibility:hidden}
 
 /* registers */
 .reg-a{--bg:#0a0a0a;--ink:#f4f4f4;--soft:#c8c8c8;--mute:#8d8d8d;--line:#222}
-.reg-b{--bg:#fff;--ink:#0a0a0a;--soft:#333;--mute:#6b6b6b;--line:#e2e2e2}
+.reg-b{--bg:#fff;--ink:#0a0a0a;--soft:#333;--mute:#6b6b6b;--line:#0a0a0a} /* one rule colour per register: B draws its hairlines in ink */
 
 /* nav: same structure on both pages */
 .nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);min-height:clamp(60px,6vw,80px);padding:0 var(--gut);font:500 15px/1 var(--f);letter-spacing:-.005em;text-transform:none;color:var(--ink)}
@@ -34,15 +34,14 @@ img[data-dead]{visibility:hidden}
 .nav [aria-current]:not(.me){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
 .reg-a .nav{background:rgba(10,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .reg-b .nav{color:#fff;mix-blend-mode:difference}
-@media(max-width:600px){.nav .opt{display:none}}
 @media(max-width:420px){.nav .sur{display:none}}
 
 /* video player */
 .pl{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);display:none;place-items:center;padding:64px 16px 16px}
 .pl.on{display:grid}
-.pl .box{width:min(1200px,100%);aspect-ratio:16/9;max-height:84svh}
-.pl.v .box{aspect-ratio:9/16;width:auto;height:84svh;max-width:100%}
-.pl iframe{width:100%;height:100%;border:0}
+.pl .box{width:min(1200px,100%,calc((100svh - 80px)*16/9));aspect-ratio:16/9}   /* 80px = Close row + bottom pad, so short landscape screens still fit */
+.pl.v .box{aspect-ratio:9/16;width:min(100%,calc((100svh - 80px)*9/16))}
+.pl iframe{display:block;width:100%;height:100%;border:0}   /* block: an inline iframe adds a baseline gap that bends the box off 16:9 */
 .pl button{position:absolute;top:12px;right:16px;min-height:44px;padding:0 16px;background:none;border:1px solid #fff;color:#fff;font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m);cursor:pointer}
 
 /* contact + footer: same pattern on both pages */

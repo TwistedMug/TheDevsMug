@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creations | Devsashank Mugundhan</title>
-<meta name="claude:search" content="An editorial page on white paper for films and YouTube videos. A full-bleed still carries a huge film title, then a sideways filmstrip of tall frames from a short-form series, then a list of YouTube videos with large stills, then a contact list. Styled like an independent film studio's site.">
-<meta name="description" content="Films and YouTube videos by Devsashank Mugundhan.">
+<meta name="claude:search" content="Editorial page on white paper. A full-bleed still with the lead film's title, a sideways strip of Northgate shorts, a list of YouTube videos with large stills, then contact links.">
+<meta name="description" content="Devsashank Mugundhan: a vlog, the Northgate shorts and YouTube videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -52,17 +52,23 @@ a:hover .u,a:focus-visible .u{text-decoration-color:currentColor}
 /* YouTube: editorial list, big still left, title right; never a thumbnail grid */
 .vids .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,56px)}
 .vids h2{font-size:min(var(--s-xxl),230px)}
-.btn-b{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--ink);font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m)}
-.vr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:end;padding:clamp(20px,3vw,36px) 0;border-top:1px solid var(--ink)}
-.vr:last-child{border-bottom:1px solid var(--ink)}
+.btn-b{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--line);font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m)}
+.vr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:end;padding:clamp(20px,3vw,36px) 0;border-top:1px solid var(--line)}
+/* no closing rule on the last row: the full-bleed cut above Contact closes the list */
 .vr .im{aspect-ratio:16/9;overflow:hidden;background:#e9e9e9}
 .vr img{width:100%;height:100%;object-fit:cover}
 .vr .k{display:block;margin-bottom:10px}
 .vr h3{margin:0 0 8px;font-size:var(--s-h3);line-height:1.1;letter-spacing:-.02em;font-weight:500}
 .vr p{margin:0;max-width:30em}
 @media(max-width:720px){.vr{grid-template-columns:minmax(0,1fr)}}
-.ctl button{min-width:44px;min-height:44px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.ctl button{min-width:44px;min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.vr .ph{font:500 var(--s-meta)/1.3 var(--fm);text-transform:uppercase;letter-spacing:var(--track-m)}
 </style>
+<script>
+/* YouTube stills: step down one size when a still is missing, either a load error or YouTube's 120px grey stand-in.
+   maxresdefault -> sddefault -> hqdefault; oar2 (9:16) -> hqdefault. hqdefault matches nothing, so the chain ends there and cannot loop. */
+function yf(i){var n={maxresdefault:"sddefault",sddefault:"hqdefault",oar2:"hqdefault"},m=i.src.match(/\/(maxresdefault|sddefault|oar2)\.jpg/);if(m&&i.naturalWidth<=120)i.src=i.src.replace(m[0],"/"+n[m[1]]+".jpg");}
+</script>
 </head>
 <body class="reg-b">
 <nav class="nav meta" aria-label="Main">
@@ -73,7 +79,7 @@ a:hover .u,a:focus-visible .u{text-decoration-color:currentColor}
 </nav>
 
 <header class="lead">
-  <a class="still" href="https://www.youtube.com/watch?v=FgdQ3r-UfJw" data-yt="FgdQ3r-UfJw" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/FgdQ3r-UfJw/maxresdefault.jpg" alt=""></a>
+  <a class="still" href="https://www.youtube.com/watch?v=FgdQ3r-UfJw" data-yt="FgdQ3r-UfJw" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/FgdQ3r-UfJw/maxresdefault.jpg" alt="" fetchpriority="high" onload="yf(this)" onerror="yf(this)"></a>
   <div class="cap">
     <h1 class="d xl">This Weekend<br>Escalated Fast</h1>
     <div class="row"><span class="meta">Vlog &middot; Austin &middot; 22:49</span><a class="play" href="https://www.youtube.com/watch?v=FgdQ3r-UfJw" data-yt="FgdQ3r-UfJw" aria-label="Watch This Weekend Escalated Fast">&#9654; <span class="u">Watch</span></a></div>
@@ -84,14 +90,14 @@ a:hover .u,a:focus-visible .u{text-decoration-color:currentColor}
   <div class="wrap ng">
     <h2 class="d xxl" id="ng">Northgate</h2>
     <p class="meta">Series &middot; 4 shorts</p>
-    <a class="fr plate" href="https://www.youtube.com/shorts/j3A6Q8Jrm8Y" data-yt="j3A6Q8Jrm8Y" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/j3A6Q8Jrm8Y/oar2.jpg" alt="Frame from The Northgate LinkedIn Challenge"></div><span class="t"><span class="u">The Northgate LinkedIn Challenge</span></span></a>
+    <a class="fr plate" href="https://www.youtube.com/shorts/j3A6Q8Jrm8Y" data-yt="j3A6Q8Jrm8Y" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/j3A6Q8Jrm8Y/oar2.jpg" onload="yf(this)" onerror="yf(this)" alt=""></div><span class="t"><span class="u">The Northgate LinkedIn Challenge</span></span></a>
   </div>
   <div class="strip-wrap">
     <div class="wrap"><div class="ctl" hidden><button id="pv" aria-label="Previous short">&larr;</button><button id="nx" aria-label="Next short">&rarr;</button></div></div>
     <div class="strip" id="strip" role="region" aria-label="More Northgate shorts" tabindex="0">
-      <a class="fr" href="https://www.youtube.com/shorts/fv-MA1mq06k" data-yt="fv-MA1mq06k" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/fv-MA1mq06k/oar2.jpg" alt="Frame from Pitch Yourself to Strangers at Northgate"></div><span class="t"><span class="u">Pitch Yourself to Strangers at Northgate</span></span></a>
-      <a class="fr" href="https://www.youtube.com/shorts/WSmLTGzvAfc" data-yt="WSmLTGzvAfc" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/WSmLTGzvAfc/oar2.jpg" alt="Frame from Answer or Get Punched"></div><span class="t"><span class="u">Answer or Get Punched</span></span></a>
-      <a class="fr" href="https://www.youtube.com/shorts/u4swKBzr5t0" data-yt="u4swKBzr5t0" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/u4swKBzr5t0/oar2.jpg" alt="Frame from Northgate Never Misses"></div><span class="t"><span class="u">Northgate Never Misses</span></span></a>
+      <a class="fr" href="https://www.youtube.com/shorts/fv-MA1mq06k" data-yt="fv-MA1mq06k" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/fv-MA1mq06k/oar2.jpg" onload="yf(this)" onerror="yf(this)" alt=""></div><span class="t"><span class="u">Pitch Yourself to Strangers at Northgate</span></span></a>
+      <a class="fr" href="https://www.youtube.com/shorts/WSmLTGzvAfc" data-yt="WSmLTGzvAfc" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/WSmLTGzvAfc/oar2.jpg" onload="yf(this)" onerror="yf(this)" alt=""></div><span class="t"><span class="u">Answer or Get Punched</span></span></a>
+      <a class="fr" href="https://www.youtube.com/shorts/u4swKBzr5t0" data-yt="u4swKBzr5t0" data-v="1"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/u4swKBzr5t0/oar2.jpg" onload="yf(this)" onerror="yf(this)" alt=""></div><span class="t"><span class="u">Northgate Never Misses</span></span></a>
     </div>
   </div>
 </section>
@@ -100,11 +106,11 @@ a:hover .u,a:focus-visible .u{text-decoration-color:currentColor}
   <div class="wrap">
     <div class="top"><h2 class="d xxl" id="yt">YouTube</h2><a class="btn-b" href="https://www.youtube.com/@DevMug">@DevMug &#8599;</a></div>
     <div class="list">
-    <a class="vr" href="https://www.youtube.com/watch?v=InPpN8aqahA" data-yt="InPpN8aqahA"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/InPpN8aqahA/hqdefault.jpg" alt="Still from That One Day In April: 4/12/25" width="480" height="360"></div><div><span class="meta k">Vlog</span><h3><span class="u">That One Day In April: 4/12/25</span></h3></div></a>
-    <a class="vr" href="https://www.youtube.com/watch?v=VjyUK_LLISA" data-yt="VjyUK_LLISA"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/VjyUK_LLISA/hqdefault.jpg" alt="Still from TSA On Demand Video, 2025" width="480" height="360"></div><div><span class="meta k">Competition entry</span><h3><span class="u">TSA On Demand Video, 2025</span></h3><p>Entry for the TSA On Demand Video event.</p></div></a>
-    <a class="vr" href="https://www.youtube.com/watch?v=2FDTwnxErKk" data-yt="2FDTwnxErKk"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/2FDTwnxErKk/hqdefault.jpg" alt="Still from Maze Solver" width="480" height="360"></div><div><span class="meta k">Robotics &middot; Simulation</span><h3><span class="u">Maze Solver</span></h3><p>A simulated robot, programmed with loops and My Blocks in Virtual Robotics Toolkit.</p></div></a>
-    <a class="vr" href="https://www.youtube.com/watch?v=DMSP_lFKJLI" data-yt="DMSP_lFKJLI"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/DMSP_lFKJLI/hqdefault.jpg" alt="Still from Data Structures Project" width="480" height="360"></div><div><span class="meta k">Software &middot; May 2023</span><h3><span class="u">Data Structures Project</span></h3><p>Placeholder</p></div></a>
-    <a class="vr" href="https://www.youtube.com/watch?v=yFcQxZa7PiQ" data-yt="yFcQxZa7PiQ"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/yFcQxZa7PiQ/hqdefault.jpg" alt="Still from TSA On Demand Video, 2024" width="480" height="360"></div><div><span class="meta k">Competition entry</span><h3><span class="u">TSA On Demand Video, 2024</span></h3><p>With Dia Anand, Lounsin Venkataramanan and Ashrith Talluri.</p></div></a>
+    <a class="vr" href="https://www.youtube.com/watch?v=InPpN8aqahA" data-yt="InPpN8aqahA" aria-label="That One Day In April: 4/12/25"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/InPpN8aqahA/maxresdefault.jpg" onload="yf(this)" onerror="yf(this)" alt="" width="1280" height="720"></div><div><span class="meta k">Vlog</span><h3><span class="u">That One Day In April: 4/12/25</span></h3></div></a>
+    <a class="vr" href="https://www.youtube.com/watch?v=VjyUK_LLISA" data-yt="VjyUK_LLISA" aria-label="TSA On Demand Video, 2025"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/VjyUK_LLISA/maxresdefault.jpg" onload="yf(this)" onerror="yf(this)" alt="" width="1280" height="720"></div><div><span class="meta k">Competition entry</span><h3><span class="u">TSA On Demand Video, 2025</span></h3></div></a>
+    <a class="vr" id="maze" href="https://www.youtube.com/watch?v=2FDTwnxErKk" data-yt="2FDTwnxErKk" aria-label="Maze Solver"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/2FDTwnxErKk/maxresdefault.jpg" onload="yf(this)" onerror="yf(this)" alt="" width="1280" height="720"></div><div><span class="meta k">Robotics &middot; Simulation</span><h3><span class="u">Maze Solver</span></h3><p>Simulated robot programmed with loops and My Blocks in Virtual Robotics Toolkit.</p></div></a>
+    <a class="vr" id="dsp" href="https://www.youtube.com/watch?v=DMSP_lFKJLI" data-yt="DMSP_lFKJLI" aria-label="Data Structures Project"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/DMSP_lFKJLI/maxresdefault.jpg" onload="yf(this)" onerror="yf(this)" alt="" width="1280" height="720"></div><div><span class="meta k">Software &middot; May 2023</span><h3><span class="u">Data Structures Project</span></h3><p class="ph">Placeholder</p></div></a>
+    <a class="vr" href="https://www.youtube.com/watch?v=yFcQxZa7PiQ" data-yt="yFcQxZa7PiQ" aria-label="TSA On Demand Video, 2024"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/yFcQxZa7PiQ/maxresdefault.jpg" onload="yf(this)" onerror="yf(this)" alt="" width="1280" height="720"></div><div><span class="meta k">Competition entry</span><h3><span class="u">TSA On Demand Video, 2024</span></h3><p>With Dia Anand, Lounsin Venkataramanan and Ashrith Talluri.</p></div></a>
     </div>
   </div>
 </section>
@@ -127,9 +133,8 @@ a:hover .u,a:focus-visible .u{text-decoration-color:currentColor}
 <script src="site.js"></script>
 <script>
 {
-  document.querySelectorAll('img[src*="oar2"]').forEach(i=>i.addEventListener("error",()=>{if(!i.dataset.f){i.dataset.f=1;i.src=i.src.replace("oar2","hqdefault");}}));
   const st=document.getElementById("strip"),ctl=document.querySelector(".ctl");
-  const step=d=>{const f=st.querySelector(".fr");st.scrollBy({left:d*(f?f.offsetWidth+16:300),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+  const step=d=>{const f=st.querySelector(".fr");st.scrollBy({left:d*(f?f.offsetWidth+(parseFloat(getComputedStyle(st).columnGap)||16):300),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
   const fit=()=>{ctl.hidden=st.scrollWidth<=st.clientWidth+2;};
   fit();addEventListener("resize",fit);
   document.getElementById("pv").addEventListener("click",()=>step(-1));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devsashank Mugundhan</title>
-<meta name="claude:search" content="A dark personal site home page with a giant two-line name over floating 3D objects (a camera, a robot arm, a laptop, puzzle pieces). Scrolling zooms into the name. Below are two large tabs, a dark Work tab and a white Creations tab, then a contact list.">
+<meta name="claude:search" content="Dark home page: giant two-line name over floating 3D objects (camera, robot arm, laptop, puzzle pieces). Scrolling zooms into the name. Then two large tabs, Work (dark) and Creations (white), then contact links.">
 <meta name="description" content="Devsashank Mugundhan: code, simulated robots and films.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="style.css">
 <style>
 /* REGISTER A, home
-   IDEA   a maker's launch page: the name, then the work itself, then a short sequence of builds
-   PICTURE a floating vlog camera, robotic hand, open laptop and puzzle pieces behind the giant name (pushed away by the cursor); on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
+   IDEA   the name over the things I make, then two doors: Work and Creations
+   PICTURE a floating vlog camera, robot arm, open laptop and puzzle pieces behind the giant name (pushed away by the cursor); on scroll the name turns to an outline and the view flies into the S next to the H until it fills the screen (owner's design)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
    LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; two tabs (Work page, Creations page); contact. All videos live on creations.html */
-.hero{position:relative;height:320svh}
+.hero{position:relative;height:240svh}
 .hero .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:.045em #0a0a0a;paint-order:stroke fill}
 .hero h1>span{display:block}
@@ -25,28 +25,28 @@
 .hero.still{height:auto}
 .hero.still .stick{position:relative}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero .say{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw - 2*var(--gut),16em);margin:0;text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:500;color:#f4f4f4;transform-origin:50% 50%;pointer-events:none}
+.hero .say{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw - 2*var(--gut),16em);margin:0;text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:var(--track-d);font-weight:700;color:var(--ink);transform-origin:50% 50%;pointer-events:none}
 .hero.still .say{left:0;right:0;top:auto;bottom:32px;width:auto;font-size:clamp(22px,2.6vw,34px);transform:none}
 
 /* two tabs into the two publications: Work stays in this dark register, Creations is a slice of the white film paper */
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tab{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(300px,52svh,560px);padding:clamp(24px,3vw,40px) var(--gut);transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+/* no bottom rule: .contact carries the top rule, so the boundary is drawn once */
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.tab{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(300px,52svh,560px);padding:clamp(24px,3vw,40px) var(--gut);transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+.tab:focus-visible{outline-offset:-6px}   /* full-bleed blocks: an outside ring would be clipped at the viewport edge */
 .tab+.tab{border-left:1px solid var(--line)}
-.tab .top{display:flex;justify-content:space-between;align-items:center}
-.tab .ar{font-size:clamp(24px,2.4vw,36px);transition:transform var(--t) var(--ease)}
-.tab h2{font-size:clamp(56px,9vw,150px);transition:color var(--t) var(--ease)}
-.tab p{margin:10px 0 0;font-size:var(--s-body)}
+.tab h2{font-size:clamp(56px,8.5vw,150px);transition:color var(--t) var(--ease)}
+.tab .ft{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px}
+.tab p{margin:0;font-size:var(--s-body)}
+.tab .ar{font-size:clamp(22px,2vw,30px);line-height:1;transition:transform var(--t) var(--ease)}
 .tab.w p{color:var(--soft)}
 .tab.w:hover h2,.tab.w:focus-visible h2{color:var(--hot)}
-.tab.c{background:#f4f2ee;color:#0a0a0a}
-.tab.c h2{text-transform:none;font-weight:700;letter-spacing:-.04em}
+/* Creations is a slice of the creations.html paper: same white, same 700 sentence-case title */
+.tab.c{background:#fff;color:#0a0a0a}
+.tab.c h2{text-transform:none;font-weight:700;line-height:.92}
+.tab.c p{color:#333}
 .tab.c:hover h2,.tab.c:focus-visible h2{text-decoration:underline 2px;text-underline-offset:.1em}
-.tab:hover .ar,.tab:focus-visible .ar{transform:translate(6px,-6px)}
+.tab:hover .ar,.tab:focus-visible .ar{transform:translateX(6px)}
 @media(max-width:760px){.tabs{grid-template-columns:1fr}.tab+.tab{border-left:0}.tab{min-height:clamp(240px,40svh,360px)}}
-
-
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #3a3a3a;font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m);transition:border-color var(--t) var(--ease),color var(--t) var(--ease)}
-.btn:hover{border-color:var(--hot);color:var(--hot)}
 </style>
 </head>
 <body class="reg-a">
@@ -66,10 +66,10 @@
 </header>
 
 
-<section class="tabs" aria-label="Sections">
-  <a class="tab w" href="work.html"><span class="top"><span class="meta">01</span><span class="ar" aria-hidden="true">&#8599;</span></span><span><h2 class="d">Work</h2><p>Engineering projects. Coming soon.</p></span></a>
-  <a class="tab c" href="creations.html"><span class="top"><span class="meta">02</span><span class="ar" aria-hidden="true">&#8599;</span></span><span><h2 class="d">Creations</h2><p>Films, vlogs and YouTube.</p></span></a>
-</section>
+<main class="tabs" aria-label="Sections">
+  <a class="tab w" href="work.html"><h2 class="d">Work</h2><div class="ft"><p>Engineering projects.</p><span class="ar" aria-hidden="true">&rarr;</span></div></a>
+  <a class="tab c" href="creations.html"><h2 class="d">Creations</h2><div class="ft"><p>Films, vlogs and YouTube.</p><span class="ar" aria-hidden="true">&rarr;</span></div></a>
+</main>
 
 <section class="sec contact" id="contact">
   <div class="wrap">
@@ -83,8 +83,6 @@
     <div class="foot meta"><span>Devsashank Mugundhan &copy; <span id="yr"></span></span><a href="creations.html">Creations &rarr;</a></div>
   </div>
 </section>
-
-<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Video player"><button id="cl">Close</button><div class="box"><iframe id="pf" title="Video" allow="autoplay; encrypted-media; fullscreen"></iframe></div></div>
 
 <script src="site.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -104,7 +102,7 @@
     st.style.transform="none";
     const hb=st.getBoundingClientRect(),tb=tg.getBoundingClientRect();
     const stem=tb.height*.13;
-    ox=tb.left-hb.left+tb.width*.5;oy=tb.top-hb.top+tb.height*.47;
+    ox=Math.round(tb.left-hb.left+tb.width*.5);oy=Math.round(tb.top-hb.top+tb.height*.47);   // whole px: a sub-pixel origin gets multiplied by the zoom and pushes the line off centre
     st.style.transformOrigin=ox+"px "+oy+"px";
     say.style.left=ox+"px";say.style.top=oy+"px";
     tx=hb.width/2-ox;ty=hb.height/2-oy;
@@ -115,12 +113,12 @@
   const frame=()=>{
     ticking=false;
     const r=hero.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
-    const f=cl((p-.26)/.27),z=cl((p-.1)/.7),m=z*z*(3-2*z);
+    const f=cl((p-.3)/.24),z=cl((p-.06)/.8),m=z*z*(3-2*z);   // shorter hero: zoom runs p .06-.86, colour turns at 30%-60% of the zoom
     const c=Math.round(244-234*f);h1.style.color=`rgb(${c},${c},${c})`;
     const a=(1-f)+f*(1-cl((z-.85)/.15)),w=fs*.045*(1-f)+3*f,k=Math.round(10+245*f);   // black cut-out outline at rest, white outline on the zoom
     h1.style.webkitTextStroke=`${w.toFixed(2)}px rgba(${k},${k},${k},${a.toFixed(3)})`;
     st.style.transform=`translate(${(tx*m).toFixed(1)}px,${(ty*m).toFixed(1)}px) scale(${Math.pow(S,z*z).toFixed(4)})`;
-    cv.style.opacity=(1-cl((p-.45)/.3)).toFixed(3);
+    cv.style.opacity=(1-cl((p-.46)/.34)).toFixed(3);
   };
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
   if(calm){hero.classList.add("still");}

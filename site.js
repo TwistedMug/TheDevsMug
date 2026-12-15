@@ -19,6 +19,9 @@
     pl.classList.add("on");if(a.dataset.v)pl.classList.add("v");rest().forEach(n=>n.inert=true);cl.focus();
   });
   cl.addEventListener("click",close);
+  /* focus trap: the iframe is cross-origin, so Tab out of it cannot be intercepted; two sentinels loop focus between Close and the player */
+  const sent=(where,to)=>{const s=document.createElement("span");s.tabIndex=0;s.addEventListener("focus",()=>to().focus());pl[where](s);};
+  sent("prepend",()=>pf);sent("append",()=>cl);
   pl.addEventListener("click",e=>{if(e.target===pl)close();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pl.classList.contains("on"))close();});
   }

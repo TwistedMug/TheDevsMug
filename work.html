@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work | Devsashank Mugundhan</title>
-<meta name="claude:search" content="A dark work page with a giant Work title and a short note that projects are coming soon, then a contact list.">
-<meta name="description" content="Engineering projects by Devsashank Mugundhan.">
+<meta name="claude:search" content="Dark Work page: giant title, 'Projects coming soon.', one line linking to two engineering videos on Creations (Maze Solver, Data Structures Project), then contact links.">
+<meta name="description" content="Devsashank Mugundhan: projects coming soon. Two engineering videos, Maze Solver and Data Structures Project, are on Creations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -16,6 +16,10 @@
 .wk{padding-top:clamp(120px,18vw,220px)}
 .wk h1{font-size:var(--s-xl)}
 .wk p{margin:clamp(16px,2vw,24px) 0 0;color:var(--soft);font-size:var(--s-h3);letter-spacing:-.02em}
+/* one quiet pointer to the two engineering videos that already exist; text only, no embeds */
+.wk .also{margin-top:clamp(40px,5vw,64px);font-size:var(--s-body);letter-spacing:0}
+.wk .also a{padding:12px 0;color:var(--ink);text-decoration:underline 1px;text-underline-offset:4px;text-decoration-color:#6e6e6e;transition:color var(--t) var(--ease),text-decoration-color var(--t) var(--ease)}
+.wk .also a:hover{color:var(--hot);text-decoration-color:currentColor}
 </style>
 </head>
 <body class="reg-a">
@@ -30,6 +34,7 @@
   <div class="wrap">
     <h1 class="d">Work</h1>
     <p>Projects coming soon.</p>
+    <p class="also">Engineering videos on Creations: <a href="creations.html#maze">Maze Solver</a> and <a href="creations.html#dsp">Data Structures Project</a>.</p>
   </div>
 </main>
 

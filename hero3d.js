@@ -16,10 +16,10 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
 cam.position.set(0, 0, 12);
 
-// light: cool key from top-left, warm orange rim from behind-right, soft fill
+// light: cool key from top-left, white rim from behind-right, soft fill
 scene.add(new THREE.HemisphereLight(0xeef1f5, 0x202226, 1.4));
 const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-4, 6, 8); scene.add(key);
-const rim = new THREE.DirectionalLight(0xff5b23, 2.4); rim.position.set(5, -2, -6); scene.add(rim);
+const rim = new THREE.DirectionalLight(0xffffff, 1.0); rim.position.set(5, -2, -6); scene.add(rim);
 const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(3, 1, 10); scene.add(fill);
 const back = new THREE.DirectionalLight(0xffffff, 2.0); back.position.set(-6, 3, -6); scene.add(back);   // white rim lifts silhouettes off the black
 
@@ -34,7 +34,7 @@ const M = {
   arm: new THREE.MeshStandardMaterial({ color: 0xf1f1ee, roughness: 0.32, metalness: 0.05 }),
   white: new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.6, metalness: 0.05 }),
 };
-const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
+const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12 });
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
 const withEdges = (o) => { o.traverse(c => { if (c.isMesh) c.add(new THREE.LineSegments(new THREE.EdgesGeometry(c.geometry, 35), edgeMat)); }); return o; };
 
@@ -148,11 +148,11 @@ function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a),
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
 add(makeArm(), 0.66, -0.2, 1.2, { rot: [0.08, -0.35, 0], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
 add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -0.3, r: 1.7 });
-const pieceMats = [M.white, M.alu, M.hot, M.white, M.body];
+const pieceMats = [M.white, M.alu, M.white, M.body];
 for (let i = 0; i < 16; i++) {
   const p = withEdges(new THREE.Mesh(pieceGeometry(i * 37 + 5), pieceMats[i % pieceMats.length]));
   let nx, ny; do { nx = Math.random() * 1.9 - 0.95; ny = Math.random() * 1.8 - 0.9; } while (Math.abs(nx) < 0.3 && Math.abs(ny) < 0.25);
-  add(p, nx, ny, 0.22 + Math.random() * 0.2, { rot: [Math.random() * 6, Math.random() * 6, Math.random() * 6], spin: [(Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.008], drift: true, z: Math.random() * 0.8 - 0.4, r: 0.5 });
+  add(p, nx, ny, 0.22 + Math.random() * 0.2, { rot: [Math.random() * 6, Math.random() * 6, Math.random() * 6], spin: [(Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.004], drift: true, z: Math.random() * 0.8 - 0.4, r: 0.5 });
 }
 
 // --- layout: map normalised positions to the visible area; on tall screens pull things in ---
