@@ -141,7 +141,7 @@ const add = (obj, nx, ny, scale, opt = {}) => {
     rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), home: new THREE.Vector3(...(opt.rot || [0, 0, 0])), ang: new THREE.Vector3(), kick: new THREE.Vector3(), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1,
     vx: 0, vy: 0, tv: new THREE.Vector2(), cruise: opt.drift ? 0.0016 : 0.0007 });
   const it = items[items.length - 1];
-  it.r0 = new THREE.Box3().setFromObject(obj).getBoundingSphere(new THREE.Sphere()).radius / scale * (opt.drift ? 0.78 : 0.62);   // a tight circle: boxy shapes overlap their sphere less
+  it.r0 = new THREE.Box3().setFromObject(obj).getBoundingSphere(new THREE.Sphere()).radius / scale * (opt.drift ? 0.8 : 0.82);   // a tight circle: boxy shapes overlap their sphere less
   newCourse(it);
 };
 function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a), Math.sin(a)).multiplyScalar(it.cruise * (0.6 + Math.random() * 0.8)); }
