@@ -6,6 +6,7 @@
   document.addEventListener("load",e=>{if(e.target.tagName==="IMG")delete e.target.dataset.dead;},true);
   addEventListener("load",()=>document.querySelectorAll("img").forEach(dead));
   const pl=document.getElementById("pl"),pf=document.getElementById("pf"),cl=document.getElementById("cl");
+  if(pl){                                                                          // pages with no videos have no player
   const rest=()=>[...document.body.children].filter(n=>n!==pl&&n.tagName!=="SCRIPT");
   let last=null;
   const close=()=>{pl.classList.remove("on","v");pf.src="";rest().forEach(n=>n.inert=false);if(last)last.focus();};
@@ -20,4 +21,5 @@
   cl.addEventListener("click",close);
   pl.addEventListener("click",e=>{if(e.target===pl)close();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pl.classList.contains("on"))close();});
+  }
 }

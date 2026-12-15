@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devsashank Mugundhan</title>
-<meta name="claude:search" content="A dark personal site home page with a giant two-line name over floating 3D objects (a camera, a robot arm, a laptop, puzzle pieces). Scrolling zooms into the name. Below are an empty Work section and a contact list.">
+<meta name="claude:search" content="A dark personal site home page with a giant two-line name over floating 3D objects (a camera, a robot arm, a laptop, puzzle pieces). Scrolling zooms into the name. Below are two large tabs, a dark Work tab and a white Creations tab, then a contact list.">
 <meta name="description" content="Devsashank Mugundhan: code, simulated robots and films.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
    PICTURE a floating vlog camera, robotic hand, open laptop and puzzle pieces behind the giant name (pushed away by the cursor); on scroll the name turns to an outline and the view flies (ring and name together) into the S next to the H until it fills the screen (owner's design)
    COLOUR #0a0a0a, near-white ink, one orange for links and focus
    TYPE   Geist 900 display, Geist text, Geist Mono labels (shared spine)
-   LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; Work heading (empty for now); contact. All videos live on creations.html */
+   LAYOUT hero 1 screen, statement sits tiny inside the S and grows into place as the zoom lands; two tabs (Work page, Creations page); contact. All videos live on creations.html */
 .hero{position:relative;height:320svh}
 .hero .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .hero h1{position:relative;z-index:1;text-align:center;font-size:var(--s-xl);color:var(--ink);-webkit-text-stroke:.045em #0a0a0a;paint-order:stroke fill}
@@ -28,9 +28,21 @@
 .hero .say{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw - 2*var(--gut),16em);margin:0;text-align:center;text-wrap:balance;font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:500;color:#f4f4f4;transform-origin:50% 50%;pointer-events:none}
 .hero.still .say{left:0;right:0;top:auto;bottom:32px;width:auto;font-size:clamp(22px,2.6vw,34px);transform:none}
 
-.work .hd{margin-bottom:clamp(16px,2vw,24px)}
-.work .soon{margin:0;color:var(--soft)}
-/* one lead build, then two smaller ones: the sequence steps down in scale */
+/* two tabs into the two publications: Work stays in this dark register, Creations is a slice of the white film paper */
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tab{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(300px,52svh,560px);padding:clamp(24px,3vw,40px) var(--gut);transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+.tab+.tab{border-left:1px solid var(--line)}
+.tab .top{display:flex;justify-content:space-between;align-items:center}
+.tab .ar{font-size:clamp(24px,2.4vw,36px);transition:transform var(--t) var(--ease)}
+.tab h2{font-size:clamp(56px,9vw,150px);transition:color var(--t) var(--ease)}
+.tab p{margin:10px 0 0;font-size:var(--s-body)}
+.tab.w p{color:var(--soft)}
+.tab.w:hover h2,.tab.w:focus-visible h2{color:var(--hot)}
+.tab.c{background:#f4f2ee;color:#0a0a0a}
+.tab.c h2{text-transform:none;font-weight:700;letter-spacing:-.04em}
+.tab.c:hover h2,.tab.c:focus-visible h2{text-decoration:underline 2px;text-underline-offset:.1em}
+.tab:hover .ar,.tab:focus-visible .ar{transform:translate(6px,-6px)}
+@media(max-width:760px){.tabs{grid-template-columns:1fr}.tab+.tab{border-left:0}.tab{min-height:clamp(240px,40svh,360px)}}
 
 
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #3a3a3a;font:500 var(--s-meta) var(--fm);text-transform:uppercase;letter-spacing:var(--track-m);transition:border-color var(--t) var(--ease),color var(--t) var(--ease)}
@@ -40,7 +52,7 @@
 <body class="reg-a">
 <nav class="nav meta" aria-label="Main">
   <a class="me" href="index.html" aria-current="page">Devsashank<span class="sur">&nbsp;Mugundhan</span></a>
-  <a href="#work">Work</a>
+  <a href="work.html">Work</a>
   <a href="creations.html">Creations</a>
   <a href="#contact">Contact</a>
 </nav>
@@ -54,11 +66,9 @@
 </header>
 
 
-<section class="sec work" id="work">
-  <div class="wrap">
-    <div class="hd"><h2 class="d h2">Work</h2></div>
-    <p class="meta soon">Projects coming soon.</p>
-  </div>
+<section class="tabs" aria-label="Sections">
+  <a class="tab w" href="work.html"><span class="top"><span class="meta">01</span><span class="ar" aria-hidden="true">&#8599;</span></span><span><h2 class="d">Work</h2><p>Engineering projects. Coming soon.</p></span></a>
+  <a class="tab c" href="creations.html"><span class="top"><span class="meta">02</span><span class="ar" aria-hidden="true">&#8599;</span></span><span><h2 class="d">Creations</h2><p>Films, vlogs and YouTube.</p></span></a>
 </section>
 
 <section class="sec contact" id="contact">

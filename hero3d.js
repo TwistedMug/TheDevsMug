@@ -140,17 +140,19 @@ const add = (obj, nx, ny, scale, opt = {}) => {
   items.push({ obj, nx, ny, z: opt.z || 0, off: new THREE.Vector3(), vel: new THREE.Vector3(), spin: new THREE.Vector3(...(opt.spin || [0.002, 0.003, 0.001])),
     rot: new THREE.Vector3(...(opt.rot || [0, 0, 0])), home: new THREE.Vector3(...(opt.rot || [0, 0, 0])), ang: new THREE.Vector3(), kick: new THREE.Vector3(), bob: Math.random() * 6.28, drift: !!opt.drift, dv: new THREE.Vector2((Math.random() - 0.5) * 0.004, (Math.random() - 0.5) * 0.004), r: opt.r || 1,
     vx: 0, vy: 0, tv: new THREE.Vector2(), cruise: opt.drift ? 0.0016 : 0.0007 });
-  newCourse(items[items.length - 1]);
+  const it = items[items.length - 1];
+  it.r0 = new THREE.Box3().setFromObject(obj).getBoundingSphere(new THREE.Sphere()).radius / scale * (opt.drift ? 0.78 : 0.62);   // a tight circle: boxy shapes overlap their sphere less
+  newCourse(it);
 };
 function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a), Math.sin(a)).multiplyScalar(it.cruise * (0.6 + Math.random() * 0.8)); }
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
 add(makeArm(), 0.66, -0.2, 1.2, { rot: [0.08, -0.35, 0], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
-add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -1, r: 1.7 });
+add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -0.3, r: 1.7 });
 const pieceMats = [M.white, M.alu, M.hot, M.white, M.body];
 for (let i = 0; i < 16; i++) {
   const p = withEdges(new THREE.Mesh(pieceGeometry(i * 37 + 5), pieceMats[i % pieceMats.length]));
   let nx, ny; do { nx = Math.random() * 1.9 - 0.95; ny = Math.random() * 1.8 - 0.9; } while (Math.abs(nx) < 0.3 && Math.abs(ny) < 0.25);
-  add(p, nx, ny, 0.22 + Math.random() * 0.2, { rot: [Math.random() * 6, Math.random() * 6, Math.random() * 6], spin: [(Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.008], drift: true, z: Math.random() * 3 - 1.5, r: 0.5 });
+  add(p, nx, ny, 0.22 + Math.random() * 0.2, { rot: [Math.random() * 6, Math.random() * 6, Math.random() * 6], spin: [(Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.008], drift: true, z: Math.random() * 0.8 - 0.4, r: 0.5 });
 }
 
 // --- layout: map normalised positions to the visible area; on tall screens pull things in ---
@@ -185,11 +187,6 @@ function step(dt) {
   for (const it of items) {
     if (Math.random() < 0.003 * dt) newCourse(it);                                    // wander: change course now and then
     it.vx += (it.tv.x - it.vx) * 0.01 * dt; it.vy += (it.tv.y - it.vy) * 0.01 * dt;  // ease back to cruise after a push
-    if (!it.drift) for (const o of items) {                                          // big objects keep some space between them
-      if (o === it || o.drift) continue;
-      const ex = it.nx - o.nx, ey = it.ny - o.ny, e = Math.hypot(ex, ey);
-      if (e < 0.8 && e > 0.001) { it.vx += ex / e * (0.8 - e) * 0.0004 * dt; it.vy += ey / e * (0.8 - e) * 0.0004 * dt; }
-    }
     if (ptr.on && atTop) {
       v3.copy(it.obj.position).project(cam);
       const sx = rect.left + (v3.x + 1) / 2 * rect.width, sy = rect.top + (1 - v3.y) / 2 * rect.height;
@@ -203,6 +200,9 @@ function step(dt) {
     it.nx += it.vx * dt; it.ny += it.vy * dt;
     if (Math.abs(it.nx) > 1) { it.nx = Math.sign(it.nx); it.vx = -it.vx * 0.6; it.tv.x = -Math.sign(it.nx) * Math.abs(it.tv.x); }   // bounce off the edges
     if (Math.abs(it.ny) > 1) { it.ny = Math.sign(it.ny); it.vy = -it.vy * 0.6; it.tv.y = -Math.sign(it.ny) * Math.abs(it.tv.y); }
+  }
+  collide();
+  for (const it of items) {
     const h = home(it);
     it.bob += 0.012 * dt;
     it.obj.position.set(h.x, h.y + Math.sin(it.bob) * 0.08, h.z);
@@ -220,6 +220,29 @@ function step(dt) {
     it.obj.rotation.set(it.rot.x, it.rot.y, it.rot.z);
     it.obj.userData.anim?.(dt);
   }
+}
+// --- collisions: every object is a circle in the screen plane; overlaps are pushed apart and velocities bounce ---
+function collide() {
+  const AX = halfW * 0.85, AY = halfH * 0.85;
+  for (let pass = 0; pass < 2; pass++)
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      const ra = a.r0 * a.obj.scale.x, rb = b.r0 * b.obj.scale.x;
+      const dx = (b.nx - a.nx) * AX, dy = (b.ny - a.ny) * AY, d = Math.hypot(dx, dy), min = ra + rb;
+      if (d >= min || d < 1e-6) continue;
+      const nx = dx / d, ny = dy / d, ma = ra * ra, mb = rb * rb, sum = ma + mb, over = min - d;
+      a.nx -= nx * over * (mb / sum) / AX; a.ny -= ny * over * (mb / sum) / AY;     // heavier objects move less
+      b.nx += nx * over * (ma / sum) / AX; b.ny += ny * over * (ma / sum) / AY;
+      if (pass) continue;
+      const rv = (b.vx - a.vx) * AX * nx + (b.vy - a.vy) * AY * ny;                  // closing speed along the contact normal
+      if (rv >= 0) continue;
+      const imp = -(1 + 0.75) * rv / (1 / ma + 1 / mb);                               // restitution 0.75: a soft bounce
+      a.vx -= imp / ma * nx / AX; a.vy -= imp / ma * ny / AY;
+      b.vx += imp / mb * nx / AX; b.vy += imp / mb * ny / AY;
+      const tw = Math.min(0.02, -rv * 0.15);                                          // a glancing hit makes things tumble
+      a.kick.z -= tw * (a.drift ? 1 : 0.3); b.kick.z += tw * (b.drift ? 1 : 0.3);
+      a.tv.set(a.vx, a.vy).setLength(a.cruise); b.tv.set(b.vx, b.vy).setLength(b.cruise);   // carry on in the new direction
+    }
 }
 function render(dt) { if (dt) step(dt); renderer.render(scene, cam); }
 const loop = (now) => {
