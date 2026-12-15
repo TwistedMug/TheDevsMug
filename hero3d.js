@@ -58,30 +58,42 @@ function makeCamera() {
 // --- collaborative robot arm: white links, round joint housings with orange rings, steel tool flange ---
 function makeArm() {
   const g = new THREE.Group(), a = new THREE.Group(); g.add(a); a.position.y = -1.25;
-  const Z = (geo) => geo.rotateX(Math.PI / 2);                       // cylinder axis toward the viewer
-  const joint = (x, y, r, depth) => {
-    a.add(mesh(Z(new THREE.CylinderGeometry(r, r, depth, 40)), M.arm, x, y, 0));
+  const Z = (geo) => geo.rotateX(Math.PI / 2);                                       // cylinder axis toward the viewer
+  const joint = (par, r, depth) => {
+    par.add(mesh(Z(new THREE.CylinderGeometry(r, r, depth, 40)), M.arm));
     [1, -1].forEach(sd => {
-      a.add(mesh(Z(new THREE.CylinderGeometry(r * 1.01, r * 1.01, 0.05, 40)), M.hot, x, y, sd * (depth / 2 + 0.02)));   // orange ring
-      a.add(mesh(Z(new THREE.CylinderGeometry(r * 0.8, r * 0.8, 0.06, 40)), M.arm, x, y, sd * (depth / 2 + 0.035)));   // white cap
+      par.add(mesh(Z(new THREE.CylinderGeometry(r * 1.01, r * 1.01, 0.05, 40)), M.hot, 0, 0, sd * (depth / 2 + 0.02)));   // orange ring
+      par.add(mesh(Z(new THREE.CylinderGeometry(r * 0.8, r * 0.8, 0.06, 40)), M.arm, 0, 0, sd * (depth / 2 + 0.035)));   // white cap
     });
   };
-  const link = (x1, y1, x2, y2, r) => {
-    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
-    const o = mesh(new THREE.CylinderGeometry(r, r, l, 32), M.arm, (x1 + x2) / 2, (y1 + y2) / 2, 0);
-    o.rotation.z = Math.atan2(dy, dx) - Math.PI / 2; a.add(o);
+  const link = (par, dx, dy, r) => {
+    const o = mesh(new THREE.CylinderGeometry(r, r, Math.hypot(dx, dy), 32), M.arm, dx / 2, dy / 2, 0);
+    o.rotation.z = Math.atan2(dy, dx) - Math.PI / 2; par.add(o);
   };
-  a.add(mesh(new THREE.CylinderGeometry(0.26, 0.42, 0.32, 40), M.arm, 0, 0.16, 0));          // flared base
+  const pivot = (par, x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); par.add(p); return p; };
+  a.add(mesh(new THREE.CylinderGeometry(0.26, 0.42, 0.32, 40), M.arm, 0, 0.16, 0));          // flared base (fixed)
   a.add(mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.03, 40), M.black, 0, 0.015, 0));
-  a.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.5, 32), M.arm, 0, 0.55, 0));           // column
-  joint(0, 0.8, 0.3, 0.46);                                                               // shoulder
-  link(0, 0.8, 0.85, 1.6, 0.19);                                                          // lower arm
-  joint(0.85, 1.6, 0.28, 0.42);                                                           // elbow
-  link(0.85, 1.6, -0.25, 2.25, 0.17);                                                     // upper arm
-  joint(-0.25, 2.25, 0.22, 0.36);                                                         // wrist
-  const head = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 32), M.arm, -0.5, 2.25, 0); head.rotation.z = Math.PI / 2; a.add(head);
-  const ring = mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.04, 32), M.hot, -0.72, 2.25, 0); ring.rotation.z = Math.PI / 2; a.add(ring);
-  const flange = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.16, 32), M.metal, -0.82, 2.25, 0); flange.rotation.z = Math.PI / 2; a.add(flange);
+  const yaw = pivot(a, 0, 0.32);                                                          // base turns about the vertical axis
+  yaw.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.5, 32), M.arm, 0, 0.23, 0));          // column
+  const sh = pivot(yaw, 0, 0.48); joint(sh, 0.3, 0.46); link(sh, 0.85, 0.8, 0.19);          // shoulder + lower arm
+  const el = pivot(sh, 0.85, 0.8); joint(el, 0.28, 0.42); link(el, -1.1, 0.65, 0.17);       // elbow + upper arm
+  const wr = pivot(el, -1.1, 0.65); joint(wr, 0.22, 0.36);                                  // wrist
+  const head = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 32), M.arm, -0.25, 0, 0); head.rotation.z = Math.PI / 2; wr.add(head);
+  const tool = pivot(wr, -0.5, 0);                                                         // tool flange spins on its own axis
+  const ring = mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.04, 32), M.hot, 0.03, 0, 0); ring.rotation.z = Math.PI / 2; tool.add(ring);
+  const fl = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.16, 32), M.metal, -0.07, 0, 0); fl.rotation.z = Math.PI / 2; tool.add(fl);
+  [[0.09, 0], [-0.09, 0], [0, 0.09], [0, -0.09]].forEach(([y, z]) => tool.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.02, 8).rotateZ(Math.PI / 2), M.black, -0.16, y, z)));   // bolt heads show the spin
+
+  // motion: like a real controller, all joints start together, ease in and out, arrive together, then hold
+  const J = [[yaw, "y", -0.7, 0.7], [sh, "z", -0.35, 0.3], [el, "z", -0.45, 0.45], [wr, "z", -0.7, 0.7], [tool, "x", -3.14, 3.14]];
+  let from = J.map(() => 0), to = from.slice(), t = 0, dur = 1, hold = 0.5;
+  const pick = () => { from = J.map(([o, ax]) => o.rotation[ax]); to = J.map(([, , lo, hi]) => lo + Math.random() * (hi - lo)); t = 0; dur = 1.3 + Math.random() * 1.1; hold = 0.5 + Math.random() * 1.2; };
+  g.userData.anim = (dt) => {
+    t += dt / 60;
+    if (t > dur + hold) pick();
+    const u = Math.min(1, t / dur), e = u * u * u * (u * (6 * u - 15) + 10);           // smootherstep: no jerk at start or stop
+    J.forEach(([o, ax], i) => { o.rotation[ax] = from[i] + (to[i] - from[i]) * e; });
+  };
   return withEdges(g);
 }
 
@@ -206,6 +218,7 @@ function step(dt) {
                  it.home.z + it.ang.z + Math.sin(it.bob * 0.6 + 2) * 0.05);
     }
     it.obj.rotation.set(it.rot.x, it.rot.y, it.rot.z);
+    it.obj.userData.anim?.(dt);
   }
 }
 function render(dt) { if (dt) step(dt); renderer.render(scene, cam); }

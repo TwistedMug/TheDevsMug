@@ -3,7 +3,8 @@
 Static site served by GitHub Pages from the `main` branch root. No build step.
 
 - `index.html`: home, Register A (dark, engineered, after nexus.cld9.ai)
-- `film.html`: film page, Register B (white paper, editorial, after a24films.com)
+- `creations.html`: Creations page (films + all YouTube videos), Register B (white paper, editorial, after a24films.com). `film.html` only redirects here.
+- Home has no videos: the owner wants all YouTube videos only on Creations, and the Work section empty until real projects exist.
 - `style.css`: the shared spine (type scale, grid, motion timing, nav, player, contact/footer). Both pages load it.
 - `site.js`: shared video player and footer year.
 
