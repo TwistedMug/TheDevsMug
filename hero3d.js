@@ -132,7 +132,7 @@ const add = (obj, nx, ny, scale, opt = {}) => {
 };
 function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a), Math.sin(a)).multiplyScalar(it.cruise * (0.6 + Math.random() * 0.8)); }
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
-add(makeArm(), 0.66, -0.2, 1.0, { rot: [0.08, -0.35, 0], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
+add(makeArm(), 0.66, -0.2, 1.2, { rot: [0.08, -0.35, 0], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
 add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -1, r: 1.7 });
 const pieceMats = [M.white, M.alu, M.hot, M.white, M.body];
 for (let i = 0; i < 16; i++) {
