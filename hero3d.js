@@ -1,4 +1,4 @@
-// Hero scene: a mirrorless vlog camera, a robotic hand, an open laptop and puzzle pieces
+// Hero scene: a mirrorless vlog camera, a robot arm, an open laptop and puzzle pieces
 // floating behind the name. Every object wanders freely, bounces off the edges and is pushed away by the cursor.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -31,6 +31,7 @@ const M = {
   metal: new THREE.MeshStandardMaterial({ color: 0xc8ccd2, roughness: 0.3, metalness: 0.7 }),
   alu: new THREE.MeshStandardMaterial({ color: 0xb4b8bf, roughness: 0.35, metalness: 0.6 }),
   hot: new THREE.MeshStandardMaterial({ color: 0xff5b23, roughness: 0.45, metalness: 0.2 }),
+  arm: new THREE.MeshStandardMaterial({ color: 0xf1f1ee, roughness: 0.32, metalness: 0.05 }),
   white: new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.6, metalness: 0.05 }),
 };
 const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
@@ -54,20 +55,33 @@ function makeCamera() {
   return withEdges(g);
 }
 
-// --- robotic hand: palm, four three-joint fingers, opposable thumb ---
-function makeHand() {
-  const g = new THREE.Group();
-  g.add(mesh(new RoundedBoxGeometry(0.9, 0.95, 0.26, 3, 0.06), M.alu));
-  g.add(mesh(new RoundedBoxGeometry(0.5, 0.42, 0.3, 2, 0.05), M.black, 0, -0.66, 0));              // wrist block
-  const wrist = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.5, 24), M.metal, 0, -1.05, 0); g.add(wrist);
-  const seg = (len) => { const s = new THREE.Group(); s.add(mesh(new THREE.SphereGeometry(0.085, 16, 12), M.hot)); s.add(mesh(new RoundedBoxGeometry(0.15, len, 0.15, 2, 0.04), M.metal, 0, len / 2 + 0.06, 0)); return s; };
-  const finger = (x, lens, curl) => {
-    let parent = g, y = 0.5;
-    lens.forEach((len, i) => { const s = seg(len); s.position.set(i ? 0 : x, i ? lens[i - 1] + 0.12 : y, 0); s.rotation.x = -curl * (i + 1) * 0.35; parent.add(s); parent = s; });
+// --- collaborative robot arm: white links, round joint housings with orange rings, steel tool flange ---
+function makeArm() {
+  const g = new THREE.Group(), a = new THREE.Group(); g.add(a); a.position.y = -1.25;
+  const Z = (o) => { o.rotation.x = Math.PI / 2; return o; };                       // cylinder axis toward the viewer
+  const joint = (x, y, r, depth) => {
+    a.add(mesh(Z(new THREE.CylinderGeometry(r, r, depth, 40)), M.arm, x, y, 0));
+    [1, -1].forEach(sd => {
+      a.add(mesh(Z(new THREE.CylinderGeometry(r * 1.01, r * 1.01, 0.05, 40)), M.hot, x, y, sd * (depth / 2 + 0.02)));   // orange ring
+      a.add(mesh(Z(new THREE.CylinderGeometry(r * 0.8, r * 0.8, 0.06, 40)), M.arm, x, y, sd * (depth / 2 + 0.035)));   // white cap
+    });
   };
-  finger(-0.33, [0.34, 0.24, 0.18], 0.5); finger(-0.11, [0.4, 0.28, 0.2], 0.35); finger(0.11, [0.38, 0.27, 0.19], 0.45); finger(0.33, [0.3, 0.21, 0.16], 0.6);
-  const th = new THREE.Group(); th.position.set(0.47, -0.15, 0.05); th.rotation.z = -0.9; g.add(th);
-  let p = th; [0.3, 0.22].forEach((len, i) => { const s = seg(len); s.position.y = i ? 0.42 : 0; s.rotation.x = -0.3; p.add(s); p = s; });
+  const link = (x1, y1, x2, y2, r) => {
+    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+    const o = mesh(new THREE.CylinderGeometry(r, r, l, 32), M.arm, (x1 + x2) / 2, (y1 + y2) / 2, 0);
+    o.rotation.z = Math.atan2(dy, dx) - Math.PI / 2; a.add(o);
+  };
+  a.add(mesh(new THREE.CylinderGeometry(0.26, 0.42, 0.32, 40), M.arm, 0, 0.16, 0));          // flared base
+  a.add(mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.03, 40), M.black, 0, 0.015, 0));
+  a.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.5, 32), M.arm, 0, 0.55, 0));           // column
+  joint(0, 0.8, 0.3, 0.46);                                                               // shoulder
+  link(0, 0.8, 0.85, 1.6, 0.19);                                                          // lower arm
+  joint(0.85, 1.6, 0.28, 0.42);                                                           // elbow
+  link(0.85, 1.6, -0.25, 2.25, 0.17);                                                     // upper arm
+  joint(-0.25, 2.25, 0.22, 0.36);                                                         // wrist
+  const head = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 32), M.arm, -0.5, 2.25, 0); head.rotation.z = Math.PI / 2; a.add(head);
+  const ring = mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.04, 32), M.hot, -0.72, 2.25, 0); ring.rotation.z = Math.PI / 2; a.add(ring);
+  const flange = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.16, 32), M.metal, -0.82, 2.25, 0); flange.rotation.z = Math.PI / 2; a.add(flange);
   return withEdges(g);
 }
 
@@ -118,7 +132,7 @@ const add = (obj, nx, ny, scale, opt = {}) => {
 };
 function newCourse(it) { const a = Math.random() * 6.283; it.tv.set(Math.cos(a), Math.sin(a)).multiplyScalar(it.cruise * (0.6 + Math.random() * 0.8)); }
 add(makeCamera(), -0.62, 0.38, 1.25, { rot: [0.25, 0.6, -0.08], spin: [0.0008, 0.0018, 0.0004], r: 1.6 });
-add(makeHand(), 0.66, -0.2, 1.05, { rot: [0.2, -0.5, 0.25], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
+add(makeArm(), 0.66, -0.2, 1.0, { rot: [0.08, -0.35, 0], spin: [0.0006, -0.0016, 0.0005], r: 1.5 });
 add(makeLaptop(), -0.18, -0.62, 1.05, { rot: [0.5, 0.45, 0], spin: [0.0004, 0.0012, 0.0002], z: -1, r: 1.7 });
 const pieceMats = [M.white, M.alu, M.hot, M.white, M.body];
 for (let i = 0; i < 16; i++) {
