@@ -58,7 +58,7 @@ function makeCamera() {
 // --- collaborative robot arm: white links, round joint housings with orange rings, steel tool flange ---
 function makeArm() {
   const g = new THREE.Group(), a = new THREE.Group(); g.add(a); a.position.y = -1.25;
-  const Z = (o) => { o.rotation.x = Math.PI / 2; return o; };                       // cylinder axis toward the viewer
+  const Z = (geo) => geo.rotateX(Math.PI / 2);                       // cylinder axis toward the viewer
   const joint = (x, y, r, depth) => {
     a.add(mesh(Z(new THREE.CylinderGeometry(r, r, depth, 40)), M.arm, x, y, 0));
     [1, -1].forEach(sd => {
